@@ -104,17 +104,17 @@ export const seo: MainService = {
 				cards: [
 					{
 						title: 'Structured Entity & Schema Markup',
-						text: 'We translate your website content into clean JSON-LD schema code. This acts as a clear digital identity card that tells AI bots who you are, what services you provide and where you operate in Manchester and across the UK.',
+						text: 'We translate your website content into clean JSON-LD schema code as part of our wider <a href="/services/seo/technical-seo">technical SEO services</a>. This acts as a clear digital identity card that tells AI bots who you are, what services you provide and where you operate in Manchester and across the UK.',
 						imageSrc: '/images/ai-seo-geo-and-aeo-structured-entity-schema-markup.webp',
 					},
 					{
 						title: 'Direct-Answer Content Structuring (AEO)',
-						text: 'We turn complex industry answers into clear, scannable explanations, question hubs and step-by-step guides that AI tools easily extract for conversational search queries.',
+						text: 'We turn complex industry answers into clear, scannable explanations, question hubs and step-by-step guides that AI tools easily extract for conversational search queries, built on strong <a href="/services/seo/on-page-seo">on-page SEO</a> foundations.',
 						imageSrc: '/images/ai-seo-geo-and-aeo-direct-answer-content-structuring.webp',
 					},
 					{
 						title: 'Digital PR & Third-Party Brand Consensus',
-						text: 'AI engines verify information by checking multiple platforms at once. We align your company credentials, press mentions and trade citations across trusted UK publications so algorithms verify your authority.',
+						text: 'AI engines verify information by checking multiple platforms at once. Through <a href="/services/seo/link-building">high-authority link building</a>, we align your company credentials, press mentions and trade citations across trusted UK publications so algorithms verify your authority.',
 						imageSrc: '/images/ai-seo-geo-and-aeo-digital-pr-third-party-brand-consensus.webp',
 					},
 					{
@@ -208,7 +208,7 @@ export const seo: MainService = {
 					{
 						icon: '/icons/experienced-team.svg',
 						title: 'SEO and AI Search Expertise',
-						text: 'Our team combines traditional SEO with modern AI search optimisation to help your business remain visible across Google, ChatGPT, Gemini and Perplexity.',
+						text: 'Our team combines full <a href="/services/seo">SEO services</a> with modern AI search optimisation to help your business remain visible across Google, ChatGPT, Gemini and Perplexity.',
 					},
 					{
 						icon: '/icons/tailored-strategies.svg',
@@ -339,7 +339,7 @@ export const seo: MainService = {
 						items: [
 							{
 								title: 'Home & Trade Services',
-								text: 'Help AI search platforms recognise your services, service areas and expertise so potential customers can discover your business.',
+								text: 'Help AI search platforms recognise your services, service areas and expertise through <a href="/services/seo/local-seo">local SEO</a> so potential customers can discover your business.',
 							},
 							{
 								title: 'Hospitality & Leisure',
@@ -347,7 +347,7 @@ export const seo: MainService = {
 							},
 							{
 								title: 'Retail & E-commerce',
-								text: 'Optimise product information, category pages and structured data to help AI platforms understand your products.',
+								text: 'Optimise product information, category pages and structured data with <a href="/services/seo/e-commerce-seo">ecommerce SEO</a> to help AI platforms understand your products.',
 							},
 						],
 						button: {
@@ -437,7 +437,7 @@ export const seo: MainService = {
 					{
 						icon: 'bring-your-brand-into-focus',
 						title: 'Location-Based Website Optimisation',
-						text: 'We optimise your website pages with relevant local keywords, location details and structured data to reach customers in your target areas.',
+						text: 'We optimise your website pages with relevant local keywords, location details and structured data, using proven <a href="/services/seo/on-page-seo">on-page SEO</a> techniques to reach customers in your target areas.',
 					},
 					{
 						icon: 'think-beyond-one-screen',
@@ -462,7 +462,7 @@ export const seo: MainService = {
 			services: {
 				pill: 'Complete Local Search Solutions',
 				heading: 'Our Professional Local SEO Services',
-				text: 'From Google Business Profile optimisation to local link building, we cover the key areas that support your local visibility.',
+				text: 'From Google Business Profile optimisation to <a href="/services/seo/link-building">local link building</a>, we cover the key areas that support your local visibility.',
 				cards: [
 					{
 						title: 'Google Business Profile Setup & Management',
@@ -476,7 +476,7 @@ export const seo: MainService = {
 					},
 					{
 						title: 'Local Business Schema Markup',
-						text: 'We add local business schema to your website to help search engines understand your business details. This can include your address, contact information, opening hours, services and service areas.',
+						text: 'We add local business schema to your website as part of our <a href="/services/seo/technical-seo">technical SEO</a> work, helping search engines understand your business details. This can include your address, contact information, opening hours, services and service areas.',
 						imageSrc: '/images/local-seo-local-business-json-ld-schema-structuring.webp',
 					},
 					{
@@ -708,7 +708,7 @@ export const seo: MainService = {
 			features: {
 				pill: 'Understanding Technical SEO',
 				titleLines: ['What Is', 'Technical SEO?'],
-				text: "Technical SEO is the process of improving your website's structure and performance so search engines can find, crawl and index your pages.",
+				text: 'Technical SEO is the process of improving your website\'s structure and performance so search engines can find, crawl and index your pages. It\'s one part of our wider <a href="/services/seo">SEO services</a>.',
 				items: [
 					{
 						icon: 'make-the-next-step-clear',
@@ -723,7 +723,7 @@ export const seo: MainService = {
 					{
 						icon: 'think-beyond-one-screen',
 						title: 'Website Structure & Schema Markup',
-						text: 'A clear website structure helps search engines understand how your pages are connected. We improve internal links, organise website content and add schema markup to explain your business and services more clearly.',
+						text: 'A clear website structure helps search engines understand how your pages are connected. We improve internal links, organise website content through <a href="/services/seo/on-page-seo">on-page SEO</a> and add schema markup to explain your business and services more clearly.',
 					},
 				],
 			},
@@ -748,7 +748,7 @@ export const seo: MainService = {
 				cards: [
 					{
 						title: 'Technical Website Audits & Crawl Analysis',
-						text: 'We review your website to find broken links, crawl errors, missing pages, duplicate URLs and other technical problems. Our audit helps identify what needs fixing and which issues should be addressed first.',
+						text: 'We review your website to find broken links, crawl errors, missing pages, duplicate URLs and other technical problems. Our <a href="/services/seo/seo-audit">SEO audit</a> helps identify what needs fixing and which issues should be addressed first.',
 						imageSrc: '/images/technical-seo-deep-crawl-auditing-log-file-analysis.webp',
 					},
 					{
@@ -758,7 +758,7 @@ export const seo: MainService = {
 					},
 					{
 						title: 'Schema Markup & Structured Data',
-						text: 'We add relevant schema markup to help search engines understand your website information. This may include organisation, local business, product and service schema, depending on your website and business needs.',
+						text: 'We add relevant schema markup to help search engines understand your website information. This may include organisation, local business, product and service schema, depending on your website and business needs. Clean structured data also helps AI search platforms understand and cite your brand, which is the focus of our <a href="/services/seo/ai-seo">AI SEO (GEO & AEO)</a> service.',
 						imageSrc: '/images/technical-seo-structured-data-advanced-json-ld-schema.webp',
 					},
 					{
@@ -788,7 +788,7 @@ export const seo: MainService = {
 						items: [
 							{
 								title: 'E-Commerce & Online Retail Businesses',
-								text: 'Online stores often have many product pages, filters and categories. These can create duplicate URLs and indexing problems. We improve your website structure, product schema and page performance to help search engines find your important product pages.',
+								text: 'Online stores often have many product pages, filters and categories. These can create duplicate URLs and indexing problems. We improve your website structure, product schema and page performance to help search engines find your important product pages. This works alongside our <a href="/services/seo/e-commerce-seo">ecommerce SEO services</a> for product and category optimisation.',
 							},
 							{
 								title: 'Legal Practices & Law Firms',
@@ -804,7 +804,7 @@ export const seo: MainService = {
 						items: [
 							{
 								title: 'Commercial Trades & Field Services',
-								text: 'Customers often search for local trades and services using their mobile phones. We improve mobile loading speed, fix technical errors and make important service pages easier to access, helping businesses provide a better online experience.',
+								text: 'Customers often search for local trades and services using their mobile phones. We improve mobile loading speed, fix technical errors and make important service pages easier to access. Combined with <a href="/services/seo/local-seo">local SEO services</a>, this helps trades businesses win more calls and quote requests.',
 							},
 							{
 								title: 'B2B Technology & Software Companies',
@@ -994,7 +994,7 @@ export const seo: MainService = {
 			features: {
 				pill: 'Understanding On Page SEO',
 				titleLines: ['What Is', 'On Page SEO?'],
-				text: 'On page SEO is the process of improving individual website pages to make them more useful for visitors and easier for search engines to understand.',
+				text: 'On page SEO is the process of improving individual website pages to make them more useful for visitors and easier for search engines to understand. It is one of the core pillars of our wider <a href="/services/seo">SEO services in Manchester</a>.',
 				items: [
 					{
 						icon: 'make-the-next-step-clear',
@@ -1017,7 +1017,7 @@ export const seo: MainService = {
 			processHeading: 'What On Page SEO Can Do for Your Business',
 			processText: [
 				'When potential customers in Manchester and across the UK search for your business, they usually land on specific service pages rather than your homepage. If these pages are poorly structured, difficult to read or unclear about what you offer, visitors may leave without taking action. This can also affect your search rankings.',
-				'Even websites with strong domain authority can struggle to generate leads if their pages are not properly optimised. Aligning your content with what potential customers are searching for helps search engines and AI platforms understand your pages.',
+				'Even websites with strong domain authority, built through <a href="/services/seo/link-building">high-authority link building</a>, can struggle to generate leads if their pages are not properly optimised. Aligning your content with what potential customers are searching for helps search engines and AI platforms understand your pages.',
 			],
 			processImage: {
 				src: '/images/on-page-seo-practical-commercial-value.webp',
@@ -1053,7 +1053,7 @@ export const seo: MainService = {
 					},
 					{
 						title: 'Image Optimisation & Alt Text',
-						text: 'We optimise website images by reducing file sizes, using descriptive file names and adding relevant alt text. This helps improve page performance and makes visual content more accessible.',
+						text: 'We optimise website images by reducing file sizes, using descriptive file names and adding relevant alt text. This helps improve page performance and makes visual content more accessible. For deeper speed and crawl improvements, our <a href="/services/seo/technical-seo">technical SEO services</a> work alongside your on page optimisation.',
 						imageSrc: '/images/on-page-seo-media-optimisation-accessibility-tagging.webp',
 					},
 				],
@@ -1115,7 +1115,7 @@ export const seo: MainService = {
 					},
 					{
 						title: 'Creating a Clear Optimisation Strategy',
-						text: 'We review your website content, headings, page titles, descriptions and internal links. We then create a clear plan explaining what needs improvement and how each change can support your on page SEO performance.',
+						text: 'Starting with an <a href="/services/seo/seo-audit">SEO audit</a>, we review your website content, headings, page titles, descriptions and internal links. We then create a clear plan explaining what needs improvement and how each change can support your on page SEO performance.',
 						imageSrc: '/images/on-page-seo-plain-english-strategy-before-implementation.webp',
 					},
 					{
@@ -1275,7 +1275,7 @@ export const seo: MainService = {
 			features: {
 				pill: 'Understanding Off-Page SEO',
 				titleLines: ['What Is', 'Off-Page SEO?'],
-				text: 'Link building/off-page SEO includes activities outside your website that help improve its reputation, trust and authority. It mainly focuses on earning quality backlinks, getting brand mentions and building relationships with relevant websites.',
+				text: 'Link building/off-page SEO includes activities outside your website that help improve its reputation, trust and authority. It mainly focuses on earning quality backlinks, getting brand mentions and building relationships with relevant websites. It is a key part of our full range of <a href="/services/seo">SEO services</a>.',
 				items: [
 					{
 						icon: 'make-the-next-step-clear',
@@ -1330,13 +1330,13 @@ export const seo: MainService = {
 					},
 					{
 						title: 'Local Link Building',
-						text: 'We find relevant local link opportunities through Manchester business directories, regional publications, trade associations and trusted local websites.',
+						text: 'We find relevant local link opportunities through Manchester business directories, regional publications, trade associations and trusted local websites to complement your wider <a href="/services/seo/local-seo">local SEO services</a> strategy.',
 						imageSrc:
 							'/images/link-building-off-page-regional-manchester-north-west-citation-building.webp',
 					},
 					{
 						title: 'Backlink Profile Audit & Toxic Link Review',
-						text: 'We review your existing backlinks to identify suspicious, irrelevant or potentially harmful links. Where necessary, we recommend suitable action to maintain a healthy backlink profile.',
+						text: 'As part of our <a href="/services/seo/seo-audit">SEO audit services</a>, we review your existing backlinks to identify suspicious, irrelevant or potentially harmful links. Where necessary, we recommend suitable action to maintain a healthy backlink profile.',
 						imageSrc: '/images/link-building-off-page-toxic-link-auditing-disavow-management.webp',
 					},
 				],
@@ -1375,7 +1375,7 @@ export const seo: MainService = {
 							},
 							{
 								title: 'E-Commerce & Retail Businesses',
-								text: 'We build links through product features, relevant blogs, industry publications and online shopping guides. These placements can improve brand awareness, attract potential customers and support organic search visibility.',
+								text: 'We build links through product features, relevant blogs, industry publications and online shopping guides. These placements can complement <a href="/services/seo/e-commerce-seo">e-commerce SEO services</a> by improving brand awareness, attracting potential customers and supporting organic search visibility.',
 							},
 						],
 					},
@@ -1565,12 +1565,12 @@ export const seo: MainService = {
 					{
 						icon: 'make-the-next-step-clear',
 						title: 'Product & Category Optimisation',
-						text: 'We optimise product descriptions, category pages, titles and headings so shoppers can find the products they are looking for.',
+						text: 'We optimise product descriptions, category pages, titles and headings through targeted <a href="/services/seo/on-page-seo">on-page SEO services</a> so shoppers can find the products they are looking for.',
 					},
 					{
 						icon: 'bring-your-brand-into-focus',
 						title: 'Website Structure & Crawlability',
-						text: "Our ecommerce SEO experts improve your store's structure, internal links and URLs so search engines can find, crawl and index your important product pages.",
+						text: 'Our ecommerce SEO experts use <a href="/services/seo/technical-seo">technical SEO services</a> to improve your store\'s structure, internal links and URLs so search engines can find, crawl and index your important product pages.',
 					},
 					{
 						icon: 'think-beyond-one-screen',
@@ -1679,7 +1679,7 @@ export const seo: MainService = {
 					},
 					{
 						title: 'Detailed E-commerce SEO Audit & Research',
-						text: 'We analyse your website structure, product pages, category pages, keywords and technical performance.',
+						text: 'We analyse your website structure, product pages, category pages, keywords and technical performance through our <a href="/services/seo/seo-audit">SEO audit services</a>.',
 						imageSrc:
 							'/images/e-commerce-seo-direct-access-to-senior-ecommerce-seo-engineers.webp',
 					},
@@ -1750,7 +1750,7 @@ export const seo: MainService = {
 						icon: '/icons/service-circles.svg',
 						title: 'Search Engine Optimisation (SEO)',
 						description:
-							"Our SEO services improve your website's visibility in organic search results. We focus on technical SEO, quality content, keyword targeting and website authority to support long-term growth.",
+							'Our <a href="/services/seo">SEO services</a> improve your website\'s visibility in organic search results. We focus on technical SEO, quality content, keyword targeting and website authority to support long-term growth.',
 						items: [],
 						buttonLabel: 'Explore Full SEO Services →',
 						href: '/services/seo',
@@ -1853,17 +1853,17 @@ export const seo: MainService = {
 					{
 						icon: 'make-the-next-step-clear',
 						title: 'Technical SEO & Website Health',
-						text: "We check your website's speed, mobile performance, broken links, redirects and crawlability. This helps search engines access your pages and understand your website without technical issues.",
+						text: 'Through our <a href="/services/seo/technical-seo">technical SEO services</a>, we check your website\'s speed, mobile performance, broken links, redirects and crawlability. This helps search engines access your pages and understand your website without technical issues.',
 					},
 					{
 						icon: 'bring-your-brand-into-focus',
 						title: 'Content Quality & Indexation',
-						text: 'We review your page titles, headings, keywords and content to find duplicate pages, missing information and keyword conflicts. We also check whether Google can find and index your important pages.',
+						text: 'As part of our <a href="/services/seo/on-page-seo">on-page SEO services</a>, we review your page titles, headings, keywords and content to find duplicate pages, missing information and keyword conflicts. We also check whether Google can find and index your important pages.',
 					},
 					{
 						icon: 'think-beyond-one-screen',
 						title: 'Backlink Profile & Competitor Analysis',
-						text: "We review your website's backlinks and compare your SEO performance with competitors. This helps us find link quality issues, missed opportunities and areas where your website needs to improve its authority.",
+						text: 'We review your website\'s backlinks and compare your SEO performance with competitors. This helps us find link quality issues, missed opportunities and areas where our <a href="/services/seo/link-building">link building services</a> can help improve your website\'s authority.',
 					},
 				],
 			},
@@ -1884,7 +1884,7 @@ export const seo: MainService = {
 			services: {
 				pill: 'Complete Website SEO Audit Services',
 				heading: 'Our Professional SEO Analysis Services',
-				text: 'As an SEO audit agency in Manchester, we review every part of your website to find issues, improve performance and identify opportunities for growth.',
+				text: 'As an <a href="/services/seo">SEO agency in Manchester</a>, we review every part of your website to find issues, improve performance and identify opportunities for growth.',
 				cards: [
 					{
 						title: 'Technical SEO & Website Health Audit',
@@ -1990,7 +1990,7 @@ export const seo: MainService = {
 				id: 'why-xoomplus',
 				pill: 'Why Xoomplus',
 				title: 'Why Choose Xoomplus for SEO Audit Services',
-				text: '6 Reasons Why Brands Choose Xoomplus Over Other SEO Audit Agencies',
+				text: '6 Reasons Why Brands Choose <a href="/">Xoomplus</a> Over Other SEO Audit Agencies',
 				cards: [
 					{
 						icon: '/icons/strategy-first.svg',
@@ -2052,7 +2052,7 @@ export const seo: MainService = {
 						icon: '/icons/service-circles.svg',
 						title: 'Social Media & Paid Advertising',
 						description:
-							'We use targeted Google Ads and social media campaigns to help you reach potential customers. These services can support your local SEO strategy by increasing your visibility across different online channels.',
+							'We use targeted Google Ads and social media campaigns to help you reach potential customers. These services can support your <a href="/services/seo/local-seo">local SEO strategy</a> by increasing your visibility across different online channels.',
 						items: [],
 						buttonLabel: 'Explore Paid Media →',
 						href: '/services/ppc-google-ads',
@@ -2146,12 +2146,12 @@ export const seo: MainService = {
 			{
 				icon: 'bring-your-brand-into-focus',
 				title: 'Improve Your Website Performance',
-				text: 'We fix technical issues, improve page speed and make your website easier for search engines to crawl and understand.',
+				text: `We fix <a href="/services/${SLUG}/technical-seo">technical SEO</a> issues, improve page speed and make your website easier for search engines to crawl and understand.`,
 			},
 			{
 				icon: 'think-beyond-one-screen',
 				title: 'Turn Visitors into Customers',
-				text: 'We improve your website content, page structure and calls to action to help turn organic visitors into enquiries and sales.',
+				text: `We improve your website content, page structure and calls to action through effective <a href="/services/${SLUG}/on-page-seo">on-page SEO optimisation</a> to help turn organic visitors into enquiries and sales.`,
 			},
 		],
 	},
@@ -2168,7 +2168,7 @@ export const seo: MainService = {
 			{
 				icon: 'landing-page-design',
 				title: 'Technical SEO & Website Health',
-				text: 'We check your website for issues that affect search performance, including slow pages, broken links, indexing problems and mobile usability.',
+				text: `We check your website for issues that affect search performance, including slow pages, broken links, indexing problems and mobile usability. It all starts with a full <a href="/services/${SLUG}/seo-audit">SEO audit</a>.`,
 			},
 			{
 				icon: 'website-redesign',
@@ -2187,42 +2187,42 @@ export const seo: MainService = {
 				title: 'AI SEO (GEO & AEO)',
 				text: 'We create content and improve your online presence so AI search tools can find, understand and mention your brand.',
 				linkLabel: 'Explore AI SEO →',
-				href: '/services/seo/ai-seo',
+				href: `/services/${SLUG}/ai-seo`,
 			},
 			{
 				icon: 'sopify-development',
 				title: 'Local SEO Manchester',
 				text: 'Improve your Google Maps visibility, attract nearby customers and help your business rank across Manchester.',
 				linkLabel: 'Explore Local SEO →',
-				href: '/services/seo/local-seo',
+				href: `/services/${SLUG}/local-seo`,
 			},
 			{
 				icon: 'ecommerce-development',
 				title: 'Technical SEO',
 				text: 'We improve site structure, loading speed, mobile performance and overall website health.',
 				linkLabel: 'Explore Technical SEO →',
-				href: '/services/seo/technical-seo',
+				href: `/services/${SLUG}/technical-seo`,
 			},
 			{
 				icon: 'custom-website-development',
 				title: 'On-Page SEO',
 				text: 'We optimise page titles, meta descriptions, headings, content and schema markup to target the right keywords and attract relevant traffic.',
 				linkLabel: 'Explore On-Page SEO →',
-				href: '/services/seo/on-page-seo',
+				href: `/services/${SLUG}/on-page-seo`,
 			},
 			{
 				icon: 'wordpress-development',
 				title: 'High-Authority Link Building',
 				text: 'Our link-building strategies help improve search visibility, credibility and organic rankings.',
 				linkLabel: 'Explore Link Building →',
-				href: '/services/seo/link-building',
+				href: `/services/${SLUG}/link-building`,
 			},
 			{
 				icon: 'ecommerce-development',
 				title: 'Ecommerce SEO',
 				text: 'We optimise product pages, category pages, site structure and product schema for Shopify, WooCommerce and other ecommerce platforms.',
 				linkLabel: 'Explore Ecommerce SEO →',
-				href: '/services/seo/e-commerce-seo',
+				href: `/services/${SLUG}/e-commerce-seo`,
 			},
 		],
 	},

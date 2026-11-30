@@ -80,7 +80,7 @@ function iconSrc(name: string) {
 						decoding="async"
 					/>
 					<h3 class="sb-card__title m-0">{card.title}</h3>
-					<p class="sb-card__text m-0">{card.text}</p>
+					<p class="sb-card__text m-0" set:html={card.text} />
 					{card.tag ? <p class="sb-card__tag m-0">{card.tag}</p> : null}
 					{card.linkLabel && link.href ? (
 						<a
@@ -239,6 +239,18 @@ function iconSrc(name: string) {
 		font-weight: 400;
 		line-height: 1.2;
 		color: #ffffff;
+	}
+
+	.sb-card__text :global(a) {
+		position: relative;
+		z-index: 2;
+		color: var(--color-primary);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.sb-card__text :global(a:hover) {
+		color: #ffa800;
 	}
 
 	.sb-card__text {

@@ -8,6 +8,8 @@ export const SITE_PHONE = {
 	/** Digits only after + for tel: hrefs */
 	e164: '+443300104786',
 	href: 'tel:+443300104786',
+	/** WhatsApp click-to-chat (digits only, no +) — separate from UK tel display */
+	whatsappHref: 'https://wa.me/92306606323',
 } as const;
 
 export const SITE_EMAIL = {

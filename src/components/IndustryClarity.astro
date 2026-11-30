@@ -97,7 +97,7 @@ const hasTitleLines = Boolean(section.titleLines?.[0]);
 								<li class="industry-clarity__item">
 									<h4 class="industry-clarity__item-title m-0">{item.title}</h4>
 									{item.text ? (
-										<p class="industry-clarity__item-text m-0">{item.text}</p>
+										<p class="industry-clarity__item-text m-0" set:html={item.text} />
 									) : null}
 									{item.tag ? (
 										<p class="industry-clarity__item-tag m-0">{item.tag}</p>
@@ -127,10 +127,10 @@ const hasTitleLines = Boolean(section.titleLines?.[0]);
 				isLight ? (
 					<div class="industry-clarity__note-row">
 						<span class="industry-clarity__note-bar" aria-hidden="true" />
-						<p class="industry-clarity__note m-0">{section.note}</p>
+						<p class="industry-clarity__note m-0" set:html={section.note} />
 					</div>
 				) : (
-					<p class="industry-clarity__note m-0">{section.note}</p>
+					<p class="industry-clarity__note m-0" set:html={section.note} />
 				)
 			) : null
 		}
@@ -300,6 +300,16 @@ const hasTitleLines = Boolean(section.titleLines?.[0]);
 		color: var(--text-body-dark);
 	}
 
+	.industry-clarity__item-text :global(a) {
+		color: var(--color-primary);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.industry-clarity__item-text :global(a:hover) {
+		color: #ffa800;
+	}
+
 	.industry-clarity__item-tag {
 		margin-top: 12px;
 		font-family: var(--font-inter);
@@ -317,6 +327,16 @@ const hasTitleLines = Boolean(section.titleLines?.[0]);
 		line-height: 1.5;
 		color: var(--text-body-dark);
 		text-align: left;
+	}
+
+	.industry-clarity__note :global(a) {
+		color: var(--color-primary);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.industry-clarity__note :global(a:hover) {
+		color: #ffa800;
 	}
 
 	/* —— Light theme (#F7F7F5) — does not affect dark variants —— */

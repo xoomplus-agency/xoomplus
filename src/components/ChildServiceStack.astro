@@ -66,7 +66,7 @@ const rootId = 'child-service-stack-root';
 											/>
 											<div class="child-stack-card__copy">
 												<h3 class="child-stack-card__title m-0">{card.title}</h3>
-												<p class="child-stack-card__text m-0">{card.text}</p>
+												<p class="child-stack-card__text m-0" set:html={card.text} />
 											</div>
 										</article>
 									</div>
@@ -225,6 +225,16 @@ const rootId = 'child-service-stack-root';
 		font-weight: 400;
 		line-height: 1.6;
 		color: #555555;
+	}
+
+	.child-stack-card__text :global(a) {
+		color: var(--color-primary);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.child-stack-card__text :global(a:hover) {
+		color: #ffa800;
 	}
 
 	.child-stack-list {

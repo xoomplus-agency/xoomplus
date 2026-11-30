@@ -77,7 +77,8 @@ const link = normalizeLinkHref(href, Astro.url);
 		)
 	}
 	<h3 class="feature-card__title m-0">{title}</h3>
-	<p class="feature-card__text m-0">{text}</p>
+	{/* Trusted service/copy data may include inline anchors */}
+	<p class="feature-card__text m-0" set:html={text} />
 	{
 		link.href ? (
 			<a
@@ -164,5 +165,17 @@ const link = normalizeLinkHref(href, Astro.url);
 		line-height: var(--text-body--line-height);
 		text-wrap: pretty;
 		color: #555555;
+	}
+
+	.feature-card__text :global(a) {
+		position: relative;
+		z-index: 2;
+		color: var(--color-primary);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.feature-card__text :global(a:hover) {
+		color: #ffa800;
 	}
 </style>

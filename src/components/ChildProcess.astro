@@ -53,7 +53,7 @@ const imgH = image.height ?? 640;
 			</h2>
 			{
 				(Array.isArray(text) ? text : [text]).map((paragraph) => (
-					<p class="child-process__text m-0">{paragraph}</p>
+					<p class="child-process__text m-0" set:html={paragraph} />
 				))
 			}
 			{/* Wrapper keeps margin in this component's scoped CSS (ChildCtaButtons root is unscoped here) */}
@@ -106,6 +106,16 @@ const imgH = image.height ?? 640;
 		font-weight: 400;
 		line-height: 29.04px;
 		color: rgb(85, 85, 85);
+	}
+
+	.child-process__text :global(a) {
+		color: var(--color-primary);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.child-process__text :global(a:hover) {
+		color: #ffa800;
 	}
 
 	/* padding-top — margin can collapse with the paragraph above */

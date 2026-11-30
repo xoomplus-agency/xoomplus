@@ -55,7 +55,7 @@ const iconSize = isGrayPlus ? 24 : 28;
 				<span class="sf-header__line">{titleLine2}</span>
 			</h2>
 		</div>
-		<p class="sf-header__aside text-on-light m-0">{text}</p>
+		<p class="sf-header__aside text-on-light m-0" set:html={text} />
 	</div>
 
 	<div class="sf-grid" data-reveal-group>
@@ -108,6 +108,16 @@ const iconSize = isGrayPlus ? 24 : 28;
 		flex-shrink: 0;
 		max-width: 440px;
 		text-align: left;
+	}
+
+	.sf-header__aside :global(a) {
+		color: var(--color-primary);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.sf-header__aside :global(a:hover) {
+		color: #ffa800;
 	}
 
 	/* Soft pill shadow only on gray background so the white pill stays visible */

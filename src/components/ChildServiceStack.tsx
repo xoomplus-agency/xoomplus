@@ -118,7 +118,10 @@ function CardBody({ card }: { card: ChildServicesCard }) {
 			/>
 			<div className="child-stack-card__copy">
 				<h3 className="child-stack-card__title">{card.title}</h3>
-				<p className="child-stack-card__text">{card.text}</p>
+				<p
+					className="child-stack-card__text"
+					dangerouslySetInnerHTML={{ __html: card.text }}
+				/>
 			</div>
 		</article>
 	);

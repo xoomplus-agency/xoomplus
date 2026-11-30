@@ -83,12 +83,11 @@ function featureHref(feature: FeatureItem): string | undefined {
 	}
 	<p
 		class:list={[
-			'text-small mb-5 text-[var(--text-body-dark)] [font-family:var(--font-inter)]',
+			'service-card__description text-small mb-5 text-[var(--text-body-dark)] [font-family:var(--font-inter)]',
 			hasPrice && 'mt-3',
 		]}
-	>
-		{description}
-	</p>
+		set:html={description}
+	/>
 	<ul class="mb-8 flex flex-1 list-none flex-col gap-2.5 p-0">
 		{
 			features.map((feature) => {
@@ -138,6 +137,16 @@ function featureHref(feature: FeatureItem): string | undefined {
 </article>
 
 <style>
+	.service-card__description :global(a) {
+		color: var(--color-primary);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.service-card__description :global(a:hover) {
+		color: #ffa800;
+	}
+
 	.service-feature__link {
 		color: inherit;
 		text-decoration: none;

@@ -41,6 +41,10 @@ const LEGACY_SERVICE_REDIRECT_PAIRS: ReadonlyArray<readonly [string, string]> = 
 
 	// Graphic Design children
 	[
+		'/graphic-design-solutions/ui-ux-design',
+		'/services/web-design-development/ui-ux-design',
+	],
+	[
 		'/graphic-design-solutions/website-ui-ux-design',
 		'/services/web-design-development/ui-ux-design',
 	],

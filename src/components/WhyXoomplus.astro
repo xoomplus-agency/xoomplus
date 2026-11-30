@@ -31,12 +31,9 @@ const headingId = content.id === 'why-xoomplus' ? 'why-heading' : `${content.id}
 			<h2
 				id={headingId}
 				class="mb-4 text-h2 font-semibold tracking-[-0.02em] text-primary-black"
-			>
-				{content.title}
-			</h2>
-			<p class="text-on-light mx-auto max-w-[640px]">
-				{content.text}
-			</p>
+				set:html={content.title}
+			/>
+			<p class="why-lead text-on-light mx-auto max-w-[640px]" set:html={content.text} />
 		</div>
 
 		<ul
@@ -61,9 +58,10 @@ const headingId = content.id === 'why-xoomplus' ? 'why-heading' : `${content.id}
 						<h3 class="m-0 text-[1.25rem] font-bold tracking-[-0.02em] text-primary-black">
 							{item.title}
 						</h3>
-						<p class="m-0 text-[15px] leading-[1.5] text-[var(--color-text-on-light)] [font-family:var(--font-inter)]">
-							{item.text}
-						</p>
+						<p
+							class="why-card__text m-0 text-[15px] leading-[1.5] text-[var(--color-text-on-light)] [font-family:var(--font-inter)]"
+							set:html={item.text}
+						/>
 					</li>
 				))
 			}
@@ -119,6 +117,20 @@ const headingId = content.id === 'why-xoomplus' ? 'why-heading' : `${content.id}
 		justify-content: center;
 		border-radius: 0.75rem;
 		background: linear-gradient(180deg, #fbfbfe 0%, rgb(211 211 211 / 0.45) 100%);
+	}
+
+	.why-lead :global(a),
+	.why-card__text :global(a),
+	h2 :global(a) {
+		color: var(--color-primary);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.why-lead :global(a:hover),
+	.why-card__text :global(a:hover),
+	h2 :global(a:hover) {
+		color: #ffa800;
 	}
 
 	/* Width from --why-btn-width on the wrapper (layout only; not new button chrome) */

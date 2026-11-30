@@ -103,7 +103,7 @@ export const webDesignDevelopment: MainService = {
 					{
 						icon: 'think-beyond-one-screen',
 						title: 'Prototypes Before Development',
-						text: 'Bring your ideas to life with wireframes and interactive prototypes. Review how your product will look and work, gather feedback and identify potential issues before development begins.',
+						text: 'Bring your ideas to life with wireframes and interactive prototypes. Review how your product will look and work, gather feedback and identify potential issues before development begins. Once approved, these designs can move into <a href="/services/web-design-development/custom-website-development">custom website development</a> for implementation.',
 					},
 				],
 			},
@@ -121,7 +121,7 @@ export const webDesignDevelopment: MainService = {
 				cards: [
 					{
 						title: 'Website UI/UX Design',
-						text: 'As a UI/UX design agency in Manchester, we design intuitive page structures, user journeys and layouts that help visitors find information and take the next step.',
+						text: 'As a UI/UX design agency in Manchester, we design intuitive page structures, user journeys and layouts that help visitors find information and take the next step. These principles also support effective <a href="/services/web-design-development">web design and development</a> across different devices.',
 					},
 					{
 						title: 'Mobile App UI/UX Design',
@@ -137,7 +137,7 @@ export const webDesignDevelopment: MainService = {
 					},
 					{
 						title: 'UI/UX Redesign',
-						text: 'We improve existing websites, applications and CRMs by addressing navigation issues, inconsistent layouts and difficult workflows.',
+						text: 'We improve existing websites, applications and CRMs by addressing navigation issues, inconsistent layouts and difficult workflows. When an existing website needs wider structural or visual improvements, our <a href="/services/web-design-development/website-redesign">website redesign solutions</a> can support the next stage.',
 					},
 					{
 						title: 'Wireframing and Prototyping',
@@ -227,7 +227,7 @@ export const webDesignDevelopment: MainService = {
 				id: 'why-xoomplus',
 				pill: 'Why Xoomplus',
 				title: 'Why Choose Xoomplus for UI/UX Design',
-				text: '6 Reasons Why Brands Choose Xoomplus Over Other UI/UX Design Agencies',
+				text: '6 Reasons Why Brands Choose <a href="/">Xoomplus</a> Over Other UI/UX Design Agencies',
 				cards: [
 					{
 						icon: '/icons/strategy-first.svg',
@@ -416,7 +416,7 @@ export const webDesignDevelopment: MainService = {
 			processHeading:
 				'What Effective Landing Page Design Can Do for Your Business',
 			processText:
-				'A well-designed landing page helps turn campaign traffic into qualified leads and sales opportunities. Clear messaging communicates your offer, while relevant content builds trust and addresses visitor concerns. Prominent calls to action make it easy to enquire, book a service or request a quote. Mobile-friendly design improves usability, while ongoing testing helps increase conversions and get more value from your marketing budget.',
+				'A well-designed landing page helps turn campaign traffic into qualified leads and sales opportunities. Clear messaging communicates your offer, while relevant content builds trust and addresses visitor concerns. Prominent calls to action make it easy to enquire, book a service or request a quote. Mobile-friendly <a href="/services/web-design-development/ui-ux-design">UI/UX design</a> improves usability, while ongoing testing helps increase conversions and get more value from your marketing budget.',
 			processImage: {
 				src: '/images/landing-page-design-business-benefits.webp',
 				alt: 'Landing page design business benefits',
@@ -428,7 +428,7 @@ export const webDesignDevelopment: MainService = {
 				cards: [
 					{
 						title: 'Campaign Landing Pages',
-						text: 'We create dedicated landing pages for advertising, email and social media campaigns, aligning the messaging with your campaign objectives.',
+						text: 'We create dedicated landing pages for <a href="/services/ppc-google-ads">Google Ads and PPC campaigns</a>, email and <a href="/services/social-media-marketing">social media campaigns</a>, aligning the messaging with your campaign objectives.',
 					},
 					{
 						title: 'Service Landing Pages',
@@ -440,7 +440,7 @@ export const webDesignDevelopment: MainService = {
 					},
 					{
 						title: 'Product and Offer Pages',
-						text: 'We present your products, promotions and special offers with clear messaging and relevant details to support informed decisions.',
+						text: 'We present your products, promotions and special offers with clear messaging and relevant details to support informed decisions. For businesses selling online, our <a href="/services/web-design-development/ecommerce-development">ecommerce development services</a> provide wider website solutions for presenting products and supporting the shopping journey.',
 					},
 					{
 						title: 'Landing Page Redesign',
@@ -531,7 +531,7 @@ export const webDesignDevelopment: MainService = {
 			why: {
 				id: 'why-xoomplus',
 				pill: 'Why Xoomplus',
-				title: 'Why Choose Xoomplus for Landing Page Design Services',
+				title: 'Why Choose <a href="/">Xoomplus</a> for Landing Page Design Services',
 				text: '6 Reasons Why Brands Choose Xoomplus Over Other Landing Page Design Agencies',
 				cards: [
 					{
@@ -712,7 +712,7 @@ export const webDesignDevelopment: MainService = {
 					{
 						icon: 'bring-your-brand-into-focus',
 						title: 'Website Structure and Navigation',
-						text: 'Website structure determines how visitors find and understand information. We organise page hierarchies, navigation and content to make key information easier to locate and follow.',
+						text: 'Website structure determines how visitors find and understand information. We organise page hierarchies, navigation and content, guided by <a href="/services/web-design-development/ui-ux-design">UI/UX design</a> principles, to make key information easier to locate and follow.',
 					},
 					{
 						icon: 'think-beyond-one-screen',
@@ -744,7 +744,7 @@ export const webDesignDevelopment: MainService = {
 					},
 					{
 						title: 'Content and Page Refinement',
-						text: 'We refine your content and messaging to present your services clearly and help visitors understand your offering.',
+						text: 'We refine your content and messaging to present your services clearly and help visitors understand your offering, following <a href="/services/seo/on-page-seo">on-page SEO</a> best practice for headings and page structure.',
 					},
 					{
 						title: 'Responsive Website Redesign',
@@ -807,7 +807,7 @@ export const webDesignDevelopment: MainService = {
 						items: [
 							{
 								title: 'Trades and Service Businesses',
-								text: 'We highlight key services, contact options and service areas to help potential customers find what they need and request a quote.',
+								text: 'We highlight key services, contact options and service areas to help potential customers find what they need and request a quote. Pair your redesign with <a href="/services/seo/local-seo">local SEO in Manchester</a> to reach customers in those service areas.',
 							},
 							{
 								title: 'SaaS and Business Operations',
@@ -822,7 +822,7 @@ export const webDesignDevelopment: MainService = {
 				id: 'why-xoomplus',
 				pill: 'Why Xoomplus',
 				title: 'Why Choose Xoomplus for Website Revamp Services',
-				text: '6 Reasons Why Brands Choose Xoomplus Over Other Website Redesign Agencies',
+				text: '6 Reasons Why Brands Choose <a href="/">Xoomplus</a> Over Other Website Redesign Agencies',
 				cards: [
 					{
 						icon: '/icons/strategy-first.svg',
@@ -1023,7 +1023,7 @@ export const webDesignDevelopment: MainService = {
 				cards: [
 					{
 						title: 'Business Website Development',
-						text: 'We build WordPress websites that present your business and services clearly, with intuitive navigation and easy access to key information.',
+						text: 'We build WordPress websites that present your business and services clearly, with intuitive navigation and easy access to key information. Our <a href="/services/web-design-development/ui-ux-design">UI/UX design services</a> also help businesses plan user journeys, page layouts and website experiences around their audiences.',
 					},
 					{
 						title: 'WordPress Theme and Layout Development',
@@ -1035,7 +1035,7 @@ export const webDesignDevelopment: MainService = {
 					},
 					{
 						title: 'WordPress Migration and Updates',
-						text: 'We migrate existing websites to WordPress or improve your current site, carefully planning content, URLs and functionality.',
+						text: 'We migrate existing websites to WordPress or improve your current site through a <a href="/services/web-design-development/website-redesign">website redesign</a>, carefully planning content, URLs and functionality.',
 					},
 				],
 			},
@@ -1099,7 +1099,7 @@ export const webDesignDevelopment: MainService = {
 						items: [
 							{
 								title: 'Trades and Service Businesses',
-								text: 'We make service details, contact information and quote request forms easy to find across desktop and mobile devices.',
+								text: 'We make service details, contact information and quote request forms easy to find across desktop and mobile devices. Combine your new site with <a href="/services/seo/local-seo">local SEO</a> to win calls and quote requests from nearby customers.',
 							},
 							{
 								title: 'SaaS and Business Services',
@@ -1114,7 +1114,7 @@ export const webDesignDevelopment: MainService = {
 				id: 'why-xoomplus',
 				pill: 'Why Xoomplus',
 				title: 'Why Choose Xoomplus for WordPress Development Services',
-				text: '6 Reasons Why Brands Choose Xoomplus Over Other WordPress Development Agencies',
+				text: '6 Reasons Why Brands Choose <a href="/">Xoomplus</a> Over Other WordPress Development Agencies',
 				cards: [
 					{
 						icon: '/icons/strategy-first.svg',
@@ -1288,7 +1288,7 @@ export const webDesignDevelopment: MainService = {
 					{
 						icon: 'bring-your-brand-into-focus',
 						title: 'Store Design and Branding',
-						text: 'Shopify web design shapes how customers perceive and interact with your brand. We use layouts, typography, colours, imagery and content to create a consistent shopfront that presents your products clearly.',
+						text: 'Shopify web design shapes how customers perceive and interact with your brand. We use layouts, typography, colours, imagery and content, guided by <a href="/services/web-design-development/ui-ux-design">UI/UX design</a> principles, to create a consistent shopfront that presents your products clearly.',
 					},
 					{
 						icon: 'think-beyond-one-screen',
@@ -1300,7 +1300,7 @@ export const webDesignDevelopment: MainService = {
 			processPill: 'Business Benefits',
 			processHeading: 'How Shopify Development Benefits Your Business',
 			processText:
-				'A well-structured Shopify store helps customers explore your products, understand what you offer and navigate the purchasing process. Clear product information, organised collections and consistent layouts can make the shopping experience easier to use. A shopfront built around your requirements also provides a practical foundation for managing products and adapting your store as your business needs change.',
+				'A well-structured Shopify store helps customers explore your products, understand what you offer and navigate the purchasing process. Clear product information, organised collections and consistent layouts can make the shopping experience easier to use. Pairing your store with <a href="/services/seo/e-commerce-seo">ecommerce SEO</a> also helps shoppers find those products in search. A shopfront built around your requirements also provides a practical foundation for managing products and adapting your store as your business needs change.',
 			processImage: {
 				src: '/images/shopify-development-business-benefits.webp',
 				alt: 'Shopify development business benefits',
@@ -1406,13 +1406,13 @@ export const webDesignDevelopment: MainService = {
 						],
 					},
 				],
-				note: 'Our Shopify development services in Manchester can support these and other retail businesses, depending on their products, sales model and store requirements.',
+				note: 'For bespoke requirements beyond the platform, we offer <a href="/services/web-design-development/custom-website-development">custom website development</a>. Our Shopify development services in Manchester can support these and other retail businesses, depending on their products, sales model and store requirements.',
 			},
 			why: {
 				id: 'why-xoomplus',
 				pill: 'Why Xoomplus',
 				title: 'Why Choose Xoomplus for Shopify Development Services',
-				text: '6 Reasons Why Brands Choose Xoomplus Over Other Shopify Development Agencies',
+				text: '6 Reasons Why Brands Choose <a href="/">Xoomplus</a> Over Other Shopify Development Agencies',
 				cards: [
 					{
 						icon: '/icons/strategy-first.svg',
@@ -1590,7 +1590,7 @@ export const webDesignDevelopment: MainService = {
 					{
 						icon: 'bring-your-brand-into-focus',
 						title: 'Product Information and Presentation',
-						text: "Product presentation shapes how customers understand what you're selling. We consider descriptions, imagery, specifications and available options to make important information easier to find and compare.",
+						text: "Product presentation shapes how customers understand what you're selling. We consider descriptions, imagery, specifications and available options to make important information easier to find and compare. Our <a href=\"/services/web-design-development/ui-ux-design\">UI/UX Design Services</a> help create consistent product interfaces that make information easier for visitors to understand and use.",
 					},
 					{
 						icon: 'think-beyond-one-screen',
@@ -1616,12 +1616,12 @@ export const webDesignDevelopment: MainService = {
 				cards: [
 					{
 						title: 'Ecommerce Online Store Development',
-						text: 'We build well-structured online stores that bring your brand and products together, with clear navigation and layouts that make browsing easier.',
+						text: 'We build well-structured online stores that bring your brand and products together, with clear navigation and layouts that make browsing easier. For businesses that prefer a platform-specific solution, our <a href="/services/web-design-development/shopify-development">Shopify Development</a> services provide customised Shopify storefronts and functionality.',
 						imageSrc: '/images/ecommerce-development-ecommerce-store-development.webp',
 					},
 					{
 						title: 'Product Catalogue Structure',
-						text: 'We organise product categories and collections to help customers navigate your range, compare options and find relevant products.',
+						text: 'We organise product categories and collections to help customers navigate your range, compare options and find relevant products. Our <a href="/services/seo">SEO Services</a> can also help improve the search visibility of relevant product and category pages.',
 						imageSrc: '/images/ecommerce-development-product-catalogue-structure.webp',
 					},
 					{
@@ -1713,7 +1713,7 @@ export const webDesignDevelopment: MainService = {
 				id: 'why-xoomplus',
 				pill: 'Why Xoomplus',
 				title: 'Why Choose Xoomplus for Ecommerce Development Services',
-				text: '6 Reasons Why Brands Choose Xoomplus Over Other Ecommerce Store Development Agencies',
+				text: '6 Reasons Why Brands Choose <a href="/">Xoomplus</a> Over Other Ecommerce Store Development Agencies',
 				cards: [
 					{
 						icon: '/icons/strategy-first.svg',
@@ -1997,7 +1997,7 @@ export const webDesignDevelopment: MainService = {
 							},
 							{
 								title: 'E-commerce and Retail',
-								text: 'We develop custom product experiences, catalogue structures and relevant integrations to support your online sales processes and customer needs.',
+								text: 'We develop custom product experiences, catalogue structures and relevant integrations to support your online sales processes and customer needs through <a href="/services/web-design-development/ecommerce-development">Ecommerce Development</a>.',
 							},
 						],
 					},
@@ -2014,13 +2014,13 @@ export const webDesignDevelopment: MainService = {
 						],
 					},
 				],
-				note: 'Our custom website development services can support these and other industries, depending on your requirements, technical needs and project scope.',
+				note: 'Our <a href="/services/web-design-development">website development services</a> can support these and other industries, depending on your requirements, technical needs and project scope.',
 			},
 			why: {
 				id: 'why-xoomplus',
 				pill: 'Why Xoomplus',
 				title: 'Why Choose Xoomplus for Custom Web Development Services',
-				text: '6 Reasons Why Brands Choose Xoomplus Over Other Custom Website Development Agencies',
+				text: '6 Reasons Why Brands Choose <a href="/">Xoomplus</a> Over Other Custom Website Development Agencies',
 				cards: [
 					{
 						icon: '/icons/strategy-first.svg',
@@ -2221,19 +2221,19 @@ export const webDesignDevelopment: MainService = {
 			{
 				icon: 'ui-ux-design',
 				title: 'UI/UX Design',
-				text: 'Create an intuitive user experience with clear layouts and easy navigation, helping visitors find information and complete key actions effortlessly.',
+				text: `Our <a href="/services/${SLUG}/ui-ux-design">UI/UX design services</a> focus on intuitive layouts, user journeys and easy navigation, helping visitors find information and complete key actions effortlessly.`,
 				href: `/services/${SLUG}/ui-ux-design`,
 			},
 			{
 				icon: 'landing-page-design',
 				title: 'Landing Page Design',
-				text: 'Give your pages a focused destination with audience-specific messaging, purposeful layouts and clear calls to action that support conversions.',
+				text: `Our <a href="/services/${SLUG}/landing-page-design">landing page design</a> approach combines audience-specific messaging, purposeful layouts and clear calls to action to support conversions.`,
 				href: `/services/${SLUG}/landing-page-design`,
 			},
 			{
 				icon: 'website-redesign',
 				title: 'Website Redesign',
-				text: 'Align your website with current business needs by improving its visual design, content structure and usability for a clearer, more consistent experience.',
+				text: `Our <a href="/services/${SLUG}/website-redesign">website redesign services</a> improve visual design, content structure and usability to create a clearer experience that reflects your current business needs.`,
 				href: `/services/${SLUG}/website-redesign`,
 			},
 		],
@@ -2265,7 +2265,7 @@ export const webDesignDevelopment: MainService = {
 			{
 				icon: 'wordpress-development',
 				title: 'WordPress Development',
-				text: 'Build an easy-to-manage WordPress website with a clear content structure and the flexibility to grow with your business.',
+				text: `Build an easy-to-manage website with a clear content structure and the flexibility to grow with your business. Our <a href="/services/${SLUG}/wordpress-development">WordPress development</a> solutions provide manageable layouts and functionality customised to your requirements.`,
 				linkLabel: 'Read More →',
 				href: `/services/${SLUG}/wordpress-development`,
 			},
@@ -2273,7 +2273,7 @@ export const webDesignDevelopment: MainService = {
 				/* Filename typo in public/icons: sopify-development.svg */
 				icon: 'sopify-development',
 				title: 'Shopify Development',
-				text: 'Create a Shopify store that showcases your products, simplifies browsing and guides customers smoothly towards checkout.',
+				text: `Create a Shopify store that showcases your products, simplifies browsing and guides customers smoothly towards checkout. Our <a href="/services/${SLUG}/shopify-development">Shopify development services</a> help businesses build organised, user-friendly online stores.`,
 				linkLabel: 'Read More →',
 				href: `/services/${SLUG}/shopify-development`,
 			},
@@ -2287,7 +2287,7 @@ export const webDesignDevelopment: MainService = {
 			{
 				icon: 'custom-website-development',
 				title: 'Custom Website Development',
-				text: 'Build a custom web design with customised features, integrations and workflows that meet your specific business needs.',
+				text: `Build a website with customised features, integrations and workflows that meet your specific business needs. Our <a href="/services/${SLUG}/custom-website-development">custom website development</a> solutions are customised to your technical requirements and business objectives.`,
 				linkLabel: 'Read More →',
 				href: `/services/${SLUG}/custom-website-development`,
 			},
@@ -2347,7 +2347,7 @@ export const webDesignDevelopment: MainService = {
 		id: 'why-xoomplus',
 		pill: 'Why Xoomplus',
 		title: 'Why Choose Xoomplus for Web Design and Development Services',
-		text: '6 Reasons Why Brands Choose Xoomplus Over Other Web Development Agencies',
+		text: '6 Reasons Why Brands Choose <a href="/">Xoomplus</a> Over Other Web Development Agencies',
 		cards: [
 			{
 				icon: '/icons/strategy-first.svg',

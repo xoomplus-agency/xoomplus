@@ -3,6 +3,7 @@ import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ScrollToTop from '../components/ScrollToTop.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
 import { getPageSEO, isMappedSeoPath, type PageSEO } from '../lib/wp-seo';
 import { SITE_NOINDEX } from '../config';
 import { isBlogSeoPath, SITE_OG_LOGO } from '../data/site-og';
@@ -202,7 +203,60 @@ if (effectiveNoindex) {
 		/>
 		<slot />
 		<Footer />
+		<WhatsAppFab />
 		<ScrollToTop />
+		{/* Tawk.to — bottom-right under WhatsApp; ScrollToTop is bottom-left */}
+		<script is:inline>
+			var Tawk_API = Tawk_API || {};
+			var Tawk_LoadStart = new Date();
+			Tawk_API.customStyle = {
+				visibility: {
+					desktop: { position: 'br', xOffset: 20, yOffset: 20 },
+					mobile: { position: 'br', xOffset: 16, yOffset: 16 },
+				},
+			};
+			/** Align WhatsApp FAB to the Tawk launcher’s visual center (iframe is often wider than the circle). */
+			Tawk_API.onLoad = function () {
+				var alignWhatsAppToTawk = function () {
+					var fab = document.querySelector('.whatsapp-fab');
+					if (!fab) return;
+					var frames = document.querySelectorAll('iframe');
+					var widget = null;
+					for (var i = 0; i < frames.length; i++) {
+						var f = frames[i];
+						var s = window.getComputedStyle(f);
+						if (s.position !== 'fixed' || s.visibility === 'hidden' || s.display === 'none') continue;
+						var bottom = parseInt(s.bottom, 10);
+						var right = parseInt(s.right, 10);
+						if (isNaN(bottom) || isNaN(right)) continue;
+						if (bottom > 160 || right > 160) continue;
+						if (f.offsetWidth < 40 || f.offsetWidth > 120) continue;
+						widget = f;
+						break;
+					}
+					if (!widget) return;
+					var rect = widget.getBoundingClientRect();
+					var size = fab.offsetWidth || 60;
+					var gap = 12;
+					var centerX = rect.left + rect.width / 2;
+					/* Slightly right of Tawk center */
+					fab.style.right = Math.max(0, window.innerWidth - centerX - size / 2 - 10) + 'px';
+					fab.style.bottom = Math.max(0, window.innerHeight - rect.top + gap) + 'px';
+				};
+				alignWhatsAppToTawk();
+				window.setTimeout(alignWhatsAppToTawk, 300);
+				window.addEventListener('resize', alignWhatsAppToTawk);
+			};
+			(function () {
+				var s1 = document.createElement('script');
+				var s0 = document.getElementsByTagName('script')[0];
+				s1.async = true;
+				s1.src = 'https://embed.tawk.to/6af48b5417dd863c404625ea/1k75k0gjr';
+				s1.charset = 'UTF-8';
+				s1.setAttribute('crossorigin', '*');
+				s0.parentNode.insertBefore(s1, s0);
+			})();
+		</script>
 		<script src="../scripts/reveal.ts"></script>
 		<script is:inline>
 			const scrollToId = (id) => {

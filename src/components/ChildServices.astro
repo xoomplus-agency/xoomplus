@@ -30,7 +30,7 @@ const headingId = `${id}-heading`;
 					>
 						{heading}
 					</h2>
-					<p class="child-services__intro m-0">{text}</p>
+					<p class="child-services__intro m-0" set:html={text} />
 				</div>
 
 				<ul class="child-services__grid m-0 list-none p-0" role="list">
@@ -50,7 +50,7 @@ const headingId = `${id}-heading`;
 								</div>
 								<div class="child-services__body">
 									<h3 class="child-services__title m-0">{card.title}</h3>
-									<p class="child-services__text m-0">{card.text}</p>
+									<p class="child-services__text m-0" set:html={card.text} />
 								</div>
 							</article>
 						</li>
@@ -84,6 +84,16 @@ const headingId = `${id}-heading`;
 		font-weight: 400;
 		line-height: 29.04px;
 		color: rgb(85, 85, 85);
+	}
+
+	.child-services__intro :global(a) {
+		color: var(--color-primary);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.child-services__intro :global(a:hover) {
+		color: #ffa800;
 	}
 
 	.child-services__grid {
@@ -170,6 +180,16 @@ const headingId = `${id}-heading`;
 		font-weight: 400;
 		line-height: 1.5;
 		color: #555555;
+	}
+
+	.child-services__text :global(a) {
+		color: var(--color-primary);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.child-services__text :global(a:hover) {
+		color: #ffa800;
 	}
 
 	@media (min-width: 640px) {

@@ -194,7 +194,7 @@ export const socialMediaMarketing: MainService = {
 	why: {
 		id: 'why-xoomplus',
 		pill: 'Why Xoomplus',
-		title: 'Why Choose Xoomplus for Social Media Marketing Services',
+		title: 'Why Choose <a href="/">Xoomplus</a> for Social Media Marketing Services',
 		text: '6 Reasons Why Brands Choose Xoomplus Over Other Social Media Marketing Agencies',
 		cards: [
 			{

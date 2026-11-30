@@ -191,7 +191,7 @@ export const ppcGoogleAds: MainService = {
 	why: {
 		id: 'why-xoomplus',
 		pill: 'Why Xoomplus',
-		title: 'Why Choose Xoomplus for PPC and Google Ads Services',
+		title: 'Why Choose <a href="/">Xoomplus</a> for PPC and Google Ads Services',
 		text: '6 Reasons Why Brands Choose Xoomplus Over Other PPC Agencies',
 		cards: [
 			{
