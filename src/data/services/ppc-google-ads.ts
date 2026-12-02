@@ -40,7 +40,7 @@ export const ppcGoogleAds: MainService = {
 			'As a PPC agency in Manchester, we help businesses create targeted advertising campaigns that reach the right audience, increase online visibility and turn more clicks into meaningful leads and sales.',
 		],
 		primaryButton: { label: 'Free Demo Call', href: '/contact#enquiry-form' },
-		secondaryLink: { label: 'Explore PPC Services', href: '#development-commerce' },
+		secondaryLink: { label: 'Explore PPC Services', href: '#services' },
 		footerLeft: 'Digital Marketing. Designed for Growth.',
 		footerRight: 'Search + Paid Social + Landing pages',
 		panelLabel: 'RESEARCH / CAMPAIGNS / CONVERSION',

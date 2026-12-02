@@ -1,5 +1,5 @@
 /**
- * ScrollStack island for child-page Services cards (all viewports).
+ * ScrollStack island for child-page process cards (all viewports).
  * Style only via props + itemClassName / wrapper class — do not edit ScrollStack.jsx.
  */
 import { useLayoutEffect, useState } from 'react';
@@ -8,7 +8,7 @@ import type { ChildServicesCard } from '../data/child-services';
 
 export type ChildServiceStackProps = {
 	cards: ChildServicesCard[];
-	/** Root element id used to flip SSR fallback → hydrated stack (no duplicate visible cards). */
+	/** Root element id — marks hydrated / static mode on the section root. */
 	rootId?: string;
 };
 
@@ -48,7 +48,6 @@ function readTopBarBottom(): number {
 function readDockClearance(): number {
 	const scrollTop = document.querySelector<HTMLElement>('.scroll-to-top, [data-scroll-to-top]');
 	const btn = scrollTop?.getBoundingClientRect().height ?? 48;
-	/* Safe-area is applied via CSS padding-bottom on the stack; keep a stable px floor here. */
 	return Math.round(btn + 24);
 }
 
@@ -127,11 +126,24 @@ function CardBody({ card }: { card: ChildServicesCard }) {
 	);
 }
 
+function StaticCardList({ cards }: { cards: ChildServicesCard[] }) {
+	return (
+		<ul className="child-stack-list m-0 list-none p-0" role="list">
+			{cards.map((card) => (
+				<li key={card.title} className="child-stack-list__item">
+					<div className="scroll-stack-card child-stack-card">
+						<CardBody card={card} />
+					</div>
+				</li>
+			))}
+		</ul>
+	);
+}
+
 export default function ChildServiceStack({
 	cards,
 	rootId = 'child-service-stack-root',
 }: ChildServiceStackProps) {
-	/* Prefer SSR list for reduced motion; stack for everyone else once hydrated. */
 	const [useStack, setUseStack] = useState(true);
 	const settings = useStackSettings();
 
@@ -149,11 +161,9 @@ export default function ChildServiceStack({
 
 		return () => {
 			motion.removeEventListener('change', sync);
-			root?.setAttribute('data-mode', 'ssr');
 		};
 	}, [rootId]);
 
-	/* Compact mobile cards when content would exceed pin viewport (top bar + dock). */
 	useLayoutEffect(() => {
 		if (!useStack) return;
 		const root = document.getElementById(rootId);
@@ -175,7 +185,7 @@ export default function ChildServiceStack({
 	}, [useStack, settings, rootId, cards]);
 
 	if (!useStack) {
-		return null;
+		return <StaticCardList cards={cards} />;
 	}
 
 	return (

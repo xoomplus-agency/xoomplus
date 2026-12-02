@@ -4,6 +4,7 @@
  * Card chrome/hover: global `.why-card`. Images from /public/images (not icons).
  */
 import Section from './Section.astro';
+import Button from './Button.astro';
 import type { ChildServicesCard } from '../data/child-services';
 
 interface Props {
@@ -12,9 +13,11 @@ interface Props {
 	heading: string;
 	text: string;
 	cards: ChildServicesCard[];
+	/** Optional primary CTA centered under the grid. */
+	primaryCta?: { label: string; href: string };
 }
 
-const { id = 'services', pill, heading, text, cards } = Astro.props;
+const { id = 'services', pill, heading, text, cards, primaryCta } = Astro.props;
 const headingId = `${id}-heading`;
 ---
 
@@ -55,6 +58,13 @@ const headingId = `${id}-heading`;
 							</article>
 						</li>
 					))}
+					{
+						primaryCta ? (
+							<li class="child-services__cta-item">
+								<Button href={primaryCta.href}>{primaryCta.label}</Button>
+							</li>
+						) : null
+					}
 				</ul>
 			</div>
 		</Section>
@@ -102,6 +112,17 @@ const headingId = `${id}-heading`;
 		gap: 24px;
 		align-items: stretch;
 		padding-bottom: 24px;
+	}
+
+	/* Full-width row under cards — keeps CTA centered (not in the card track). */
+	.child-services__cta-item {
+		grid-column: 1 / -1;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 100%;
+		margin-top: 24px;
+		list-style: none;
 	}
 
 	.child-services__item {
@@ -202,7 +223,10 @@ const headingId = `${id}-heading`;
 			grid-column: span 2;
 		}
 
-		.child-services__item:last-child:nth-child(2n + 1) {
+		.child-services__grid:not(:has(.child-services__cta-item))
+			.child-services__item:last-child:nth-child(2n + 1),
+		.child-services__grid:has(.child-services__cta-item)
+			.child-services__item:nth-last-child(2):nth-child(2n + 1) {
 			grid-column: 2 / span 2;
 		}
 	}
@@ -211,6 +235,7 @@ const headingId = `${id}-heading`;
 		/*
 		 * 6 tracks → each card spans 2 (= 3 columns max).
 		 * Incomplete last rows centre: 1 leftover (4, 7…) or 2 leftovers (5, 8…).
+		 * When a CTA row is present it is last-child — offset nth-last-child by 1.
 		 */
 		.child-services__grid {
 			grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -221,16 +246,25 @@ const headingId = `${id}-heading`;
 		}
 
 		/* 1 leftover — e.g. 4th of 4 */
-		.child-services__item:last-child:nth-child(3n + 1) {
+		.child-services__grid:not(:has(.child-services__cta-item))
+			.child-services__item:last-child:nth-child(3n + 1),
+		.child-services__grid:has(.child-services__cta-item)
+			.child-services__item:nth-last-child(2):nth-child(3n + 1) {
 			grid-column: 3 / span 2;
 		}
 
 		/* 2 leftovers — e.g. 4th & 5th of 5 */
-		.child-services__item:nth-last-child(2):nth-child(3n + 1) {
+		.child-services__grid:not(:has(.child-services__cta-item))
+			.child-services__item:nth-last-child(2):nth-child(3n + 1),
+		.child-services__grid:has(.child-services__cta-item)
+			.child-services__item:nth-last-child(3):nth-child(3n + 1) {
 			grid-column: 2 / span 2;
 		}
 
-		.child-services__item:last-child:nth-child(3n + 2) {
+		.child-services__grid:not(:has(.child-services__cta-item))
+			.child-services__item:last-child:nth-child(3n + 2),
+		.child-services__grid:has(.child-services__cta-item)
+			.child-services__item:nth-last-child(2):nth-child(3n + 2) {
 			grid-column: 4 / span 2;
 		}
 	}

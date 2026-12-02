@@ -34,9 +34,8 @@ function AccordionTrigger({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
   return (
-    /* div — not h3 — so FAQ questions are not heading levels under the section h2 */
     <AccordionPrimitive.Header asChild>
-      <div className="flex">
+      <h3 className="m-0 flex font-inherit text-inherit tracking-inherit">
         <AccordionPrimitive.Trigger
           data-slot="accordion-trigger"
           className={cn(
@@ -47,7 +46,7 @@ function AccordionTrigger({
         >
           {children}
         </AccordionPrimitive.Trigger>
-      </div>
+      </h3>
     </AccordionPrimitive.Header>
   )
 }

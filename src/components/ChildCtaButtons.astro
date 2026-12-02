@@ -1,6 +1,6 @@
 ---
 /**
- * Shared primary + outline CTA row for child service pages (hero + Working together).
+ * Shared primary + outline CTA row for child service heroes.
  * Layout only — reuses `.btn` / `.btn-outline` (no new button styles).
  */
 import Button from './Button.astro';
@@ -10,7 +10,7 @@ interface Props {
 	primaryLabel: string;
 	primaryHref?: string;
 	secondaryLabel: string;
-	/** Defaults to `#process` (hero). ChildProcess passes `#clarity`. */
+	/** Defaults to `#services` (this page’s services grid). */
 	secondaryHref?: string;
 	class?: string;
 }
@@ -19,7 +19,7 @@ const {
 	primaryLabel,
 	primaryHref = '/contact',
 	secondaryLabel,
-	secondaryHref = '#process',
+	secondaryHref = '#services',
 	class: className = '',
 } = Astro.props;
 ---

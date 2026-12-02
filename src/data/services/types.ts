@@ -182,7 +182,7 @@ export type ChildServiceLive = {
 	processSecondaryHref?: string;
 	/** ChildProcess image — else `/images/<slug>-working-together.webp` → collaborative-thinking. */
 	processImage?: { src: string; alt: string; width?: number; height?: number };
-	/** Hero secondary CTA href — default `#process`, or `#features` when process is hidden. */
+	/** Hero secondary CTA href — default `#services` (services grid on this page). */
 	heroSecondaryHref?: string;
 	/** Optional override; falls back to `defaultChildClarity` on the child page. */
 	clarity?: ChildClarityData;

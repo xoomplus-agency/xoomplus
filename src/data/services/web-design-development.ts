@@ -2180,7 +2180,7 @@ export const webDesignDevelopment: MainService = {
 			'Whether you need a new website, a redesign or improved functionality, we help you find the right approach.',
 		],
 		primaryButton: { label: 'Discuss Your Project', href: '/contact#enquiry-form' },
-		secondaryLink: { label: 'Explore the Possibilities', href: '#details' },
+		secondaryLink: { label: 'Explore the Possibilities', href: '#services' },
 		footerLeft: 'Digital Marketing. Designed for Growth.',
 		footerRight: 'UI/UX + Websites + Ecommerce',
 		panelLabel: 'EXPERIENCE / DESIGN / DEVELOPMENT',

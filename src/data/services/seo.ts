@@ -74,7 +74,7 @@ export const seo: MainService = {
 				},
 			},
 			hideProcess: true,
-			heroSecondaryHref: '#features',
+			heroSecondaryHref: '#services',
 			features: {
 				pill: 'The Mechanics of AI Search',
 				titleLines: ['What Is AI SEO and Why Does', 'Your Business Need It?'],
@@ -1919,8 +1919,8 @@ export const seo: MainService = {
 				title:
 					'How Our SEO Analysis Services Help Businesses Across Different Industries',
 				titleLines: [
-					'How Our SEO Analysis Services Help Businesses Across',
-					'Different Industries',
+					'How Our SEO Analysis Services Help',
+					'Businesses Across Different Industries',
 				],
 				text: 'Every industry has different SEO challenges. We adjust our audit approach to your website, business model and target audience to identify the improvements that matter most.',
 				columns: [
@@ -2115,7 +2115,7 @@ export const seo: MainService = {
 			'At Xoom Plus, we create SEO strategies that improve your search visibility and prepare your website for AI-powered platforms like Google Gemini and ChatGPT Search.',
 		],
 		primaryButton: { label: 'Claim Your Free SEO Audit', href: '/contact#enquiry-form' },
-		secondaryLink: { label: 'Compare SEO Service', href: '/pricing#pricing-plans' },
+		secondaryLink: { label: 'Compare SEO Service', href: '#services' },
 		footerLeft: 'Digital Marketing. Designed for Growth.',
 		footerRight: 'AI SEO + Local + Technical',
 		metricBadges: [

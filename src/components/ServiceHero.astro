@@ -539,7 +539,8 @@ const secondaryLink = normalizeLinkHref(hero.secondaryLink.href, Astro.url);
 		color: #ffffff;
 	}
 
-	/* Scroll target for secondary link (when a #details section exists) */
+	/* Scroll target for secondary link (services / details anchors) */
+	:global(#services),
 	:global(#details) {
 		scroll-margin-top: 96px;
 	}

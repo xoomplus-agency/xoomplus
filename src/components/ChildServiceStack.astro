@@ -1,8 +1,8 @@
 ---
 /**
- * Child-page "Services" — header (SSR) + ScrollStack island (all viewports).
- * Sticky stack: no data-reveal around the stack; section opts out of reveal; overflow visible.
- * SSR static list = no-JS / pre-hydration / prefers-reduced-motion fallback.
+ * Child-page process stack — one card set only (React SSR + hydrate).
+ * No Astro fallback list: duplicate markup broke SEO extensions / DOM audits.
+ * Reduced-motion: island renders a static list instead of ScrollStack.
  */
 import Section from './Section.astro';
 import ChildServiceStackIsland from './ChildServiceStack.tsx';
@@ -41,43 +41,9 @@ const rootId = 'child-service-stack-root';
 				<p class="child-service-stack__intro m-0">{text}</p>
 			</div>
 
-			{/*
-			  SSR static list = visible before hydration / no-JS / reduced-motion.
-			  Island (client:visible) sets data-mode="hydrated" in useEffect and
-			  takes over — fallback then hidden so there is no duplicate content.
-			  Reduced-motion sets data-mode="static" and keeps the SSR list.
-			*/}
 			<div class="child-service-stack" id={rootId} data-mode="ssr">
-				<div class="child-service-stack__fallback">
-					<ul class="child-stack-list m-0 list-none p-0" role="list">
-						{
-							cards.map((card) => (
-								<li class="child-stack-list__item">
-									<div class="scroll-stack-card child-stack-card">
-										<article class="child-stack-card__body">
-											<img
-												class="child-stack-card__img"
-												src={card.image.src}
-												alt={card.image.alt}
-												width={card.image.width ?? 800}
-												height={card.image.height ?? 540}
-												loading="lazy"
-												decoding="async"
-											/>
-											<div class="child-stack-card__copy">
-												<h3 class="child-stack-card__title m-0">{card.title}</h3>
-												<p class="child-stack-card__text m-0" set:html={card.text} />
-											</div>
-										</article>
-									</div>
-								</li>
-							))
-						}
-					</ul>
-				</div>
-
 				<div class="child-service-stack__island">
-					<ChildServiceStackIsland client:visible cards={cards} rootId={rootId} />
+					<ChildServiceStackIsland client:load cards={cards} rootId={rootId} />
 				</div>
 			</div>
 		</Section>
@@ -140,7 +106,6 @@ const rootId = 'child-service-stack-root';
 		color: rgb(85, 85, 85);
 	}
 
-	/* Fixed design width; shrinks inside the page container on narrower viewports */
 	.child-service-stack {
 		position: relative;
 		width: 100%;
@@ -148,17 +113,14 @@ const rootId = 'child-service-stack-root';
 		margin-inline: auto;
 	}
 
-	/* Library inner pads for contained demos — reset for our container */
 	.child-service-stack .scroll-stack__inner {
 		padding-inline: 0;
 	}
 
 	.child-service-stack .scroll-stack__slot {
 		overflow: visible;
-		/* Do not override position/display — sticky must stay sticky */
 	}
 
-	/* —— Card chrome (overrides ScrollStack.css via itemClassName) —— */
 	.child-service-stack .child-stack-card.scroll-stack-card,
 	.child-service-stack .scroll-stack-card.child-stack-card {
 		box-sizing: border-box;
@@ -247,41 +209,6 @@ const rootId = 'child-service-stack-root';
 		min-width: 0;
 	}
 
-	/*
-	 * Pre-hydration: keep SSR list in flow; park the island absolutely so
-	 * client:visible can still observe it without doubling layout height.
-	 * After hydrate: hide fallback. Static (reduced-motion): keep fallback only.
-	 */
-	.child-service-stack:not([data-mode='hydrated']) .child-service-stack__island {
-		position: absolute;
-		left: 0;
-		right: 0;
-		top: 0;
-		opacity: 0;
-		pointer-events: none;
-		z-index: -1;
-	}
-
-	.child-service-stack[data-mode='hydrated'] .child-service-stack__fallback {
-		display: none;
-	}
-
-	.child-service-stack[data-mode='hydrated'] .child-service-stack__island {
-		position: static;
-		opacity: 1;
-		pointer-events: auto;
-		z-index: auto;
-	}
-
-	.child-service-stack[data-mode='static'] .child-service-stack__island {
-		display: none;
-	}
-
-	.child-service-stack[data-mode='static'] .child-service-stack__fallback {
-		display: block;
-	}
-
-	/* Dock clearance: last pinned card ends above ScrollToTop / safe-area */
 	.child-service-stack .scroll-stack--window {
 		padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
 	}
@@ -292,7 +219,6 @@ const rootId = 'child-service-stack-root';
 		}
 	}
 
-	/* Mobile: one-column content-sized cards under the top bar */
 	@media (max-width: 639px) {
 		.child-service-stack .child-stack-card.scroll-stack-card,
 		.child-service-stack .scroll-stack-card.child-stack-card {
@@ -313,7 +239,6 @@ const rootId = 'child-service-stack-root';
 		}
 	}
 
-	/* Compact when a card exceeds the pin viewport (set by island) */
 	.child-service-stack--compact .child-stack-card__img {
 		aspect-ratio: 16 / 9;
 	}
@@ -322,7 +247,6 @@ const rootId = 'child-service-stack-root';
 		font-size: 14px;
 	}
 
-	/* Tablet portrait: stack card body when two-col feels tight */
 	@media (min-width: 640px) and (max-width: 899px) {
 		.child-stack-card__body {
 			grid-template-columns: 1fr;
@@ -334,16 +258,6 @@ const rootId = 'child-service-stack-root';
 		.child-service-stack .child-stack-card.scroll-stack-card,
 		.child-service-stack .scroll-stack-card.child-stack-card {
 			min-height: 0;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.child-service-stack__island {
-			display: none !important;
-		}
-
-		.child-service-stack__fallback {
-			display: block !important;
 		}
 	}
 </style>

@@ -95,7 +95,8 @@ const childProcessText =
 	`${shortName} can strengthen how people discover, understand and act on your offer — from clearer journeys and messaging to a more confident next step. We shape the work around your audience, your goals and the channels that matter most.`;
 const childProcessPill = child.processPill ?? 'Working together';
 const childProcessPrimaryLabel = child.processPrimaryLabel ?? primaryLabel;
-const childProcessSecondaryLabel = child.processSecondaryLabel ?? secondaryLabel;
+/** AI SEO keeps process CTAs if process is shown; all others move primary under #services. */
+const keepProcessCtas = child.slug === 'ai-seo';
 
 const resolvedProcessImage = resolveChildProcessImage(child.slug, child.processImage);
 const childProcessImageData = {
@@ -146,6 +147,21 @@ if (import.meta.env.DEV) {
 		);
 	}
 }
+
+/** Hero secondary scrolls to this page’s services grid (#services). */
+const heroSecondaryHref =
+	child.heroSecondaryHref ??
+	(childServicesContent ? '#services' : child.hideProcess ? '#features' : '#process');
+
+/** Primary CTA under services — moved off Practical Commercial Value (except AI SEO). */
+const servicesPrimaryCta =
+	!keepProcessCtas && childServicesContent
+		? { label: childProcessPrimaryLabel, href: '/contact' as const }
+		: undefined;
+
+/** SEO / WDD children show stack before Clarity; others keep Clarity first. */
+const stackBeforeClarity =
+	service.slug === 'seo' || service.slug === 'web-design-development';
 
 const breadcrumbJsonLd = {
 	'@context': 'https://schema.org',
@@ -202,12 +218,10 @@ const breadcrumbJsonLd = {
 			primaryLabel={primaryLabel}
 			primaryHref="/contact"
 			secondaryLabel={secondaryLabel}
-			secondaryHref={
-				child.heroSecondaryHref ?? (child.hideProcess ? '#features' : '#process')
-			}
+			secondaryHref={heroSecondaryHref}
 		/>
 		<ServiceFeatures {...(child.features ?? defaultChildFeatures)} id="features" />
-		{/* Working together — hero secondary CTA target (#process) */}
+		{/* Working together — benefits section (#process); CTAs omitted except AI SEO */}
 		{
 			!child.hideProcess ? (
 				<ChildProcess
@@ -216,11 +230,21 @@ const breadcrumbJsonLd = {
 					heading={childProcessHeading}
 					text={childProcessText}
 					image={childProcessImageData}
-					primaryButton={{ label: childProcessPrimaryLabel, href: '/contact' }}
-					secondaryButton={{
-						label: childProcessSecondaryLabel,
-						href: child.processSecondaryHref ?? '#clarity',
-					}}
+					primaryButton={
+						keepProcessCtas
+							? { label: childProcessPrimaryLabel, href: '/contact' }
+							: undefined
+					}
+					secondaryButton={
+						keepProcessCtas
+							? {
+									label:
+										child.processSecondaryLabel ??
+										`See Our ${shortName} Process ↓`,
+									href: child.processSecondaryHref ?? '#services',
+								}
+							: undefined
+					}
 				/>
 			) : null
 		}
@@ -231,30 +255,20 @@ const breadcrumbJsonLd = {
 				heading={childServicesContent.heading ?? `Our ${shortName} Services`}
 				text={childServicesContent.text ?? ''}
 				cards={childServicesContent.cards}
+				primaryCta={servicesPrimaryCta}
 			/>
 		) : null}
 		{child.afterServices ? <AiPlatformCards content={child.afterServices} /> : null}
 		{
-			child.slug === 'ai-seo' ||
-			child.slug === 'local-seo' ||
-			child.slug === 'technical-seo' ||
-			child.slug === 'on-page-seo' ||
-			child.slug === 'link-building' ||
-			child.slug === 'e-commerce-seo' ||
-			child.slug === 'seo-audit' ||
-			child.slug === 'ui-ux-design' ||
-			child.slug === 'landing-page-design' ||
-			child.slug === 'website-redesign' ||
-			child.slug === 'wordpress-development' ||
-			child.slug === 'shopify-development' ||
-			child.slug === 'ecommerce-development' ||
-			child.slug === 'custom-website-development' ? (
+			stackBeforeClarity ? (
 				<>
 					{childServiceStackContent ? (
 						<ChildServiceStack
 							id="service-stack"
 							pill={childServiceStackContent.pill ?? 'Services'}
-							heading={childServiceStackContent.heading ?? `Our ${shortName} Services`}
+							heading={
+								childServiceStackContent.heading ?? `Our ${shortName} Services`
+							}
 							text={childServiceStackContent.text ?? ''}
 							cards={childServiceStackContent.cards}
 						/>
@@ -268,7 +282,9 @@ const breadcrumbJsonLd = {
 						<ChildServiceStack
 							id="service-stack"
 							pill={childServiceStackContent.pill ?? 'Services'}
-							heading={childServiceStackContent.heading ?? `Our ${shortName} Services`}
+							heading={
+								childServiceStackContent.heading ?? `Our ${shortName} Services`
+							}
 							text={childServiceStackContent.text ?? ''}
 							cards={childServiceStackContent.cards}
 						/>

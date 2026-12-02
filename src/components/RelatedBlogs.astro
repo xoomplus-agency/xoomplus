@@ -26,6 +26,7 @@ const { posts } = Astro.props;
 				{posts.map((post) => (
 					<li class="related-blogs__item" data-reveal="up">
 						<BlogCard
+							headingLevel="p"
 							post={post}
 							image={post.image?.src ?? BLOG_IMAGE_PLACEHOLDER}
 							alt={post.image?.alt ?? post.title}

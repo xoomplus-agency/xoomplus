@@ -43,7 +43,7 @@ export const socialMediaMarketing: MainService = {
 			'At XoomPlus, we provide strategic social media marketing in Manchester and across the UK to help businesses overcome these challenges. We create targeted strategies that build brand awareness, reach potential customers and encourage meaningful engagement.',
 		],
 		primaryButton: { label: 'Book a free audit call', href: '/contact#enquiry-form' },
-		secondaryLink: { label: 'Explore our process', href: '#process' },
+		secondaryLink: { label: 'Explore our process', href: '#services' },
 		footerLeft: 'Digital Marketing. Designed for Growth.',
 		footerRight: 'Content + Creative + Campaigns',
 		panelLabel: 'CONTENT / CREATIVE / CAMPAIGNS',

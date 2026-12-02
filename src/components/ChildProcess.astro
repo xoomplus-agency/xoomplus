@@ -12,8 +12,9 @@ interface Props {
 	heading: string;
 	text: string | string[];
 	image: { src: string; alt: string; width?: number; height?: number };
-	primaryButton: { label: string; href: string };
-	secondaryButton: { label: string; href: string };
+	/** Optional — omit to hide CTAs (default on child pages). */
+	primaryButton?: { label: string; href: string };
+	secondaryButton?: { label: string; href: string };
 }
 
 const {
@@ -25,6 +26,7 @@ const {
 	primaryButton,
 	secondaryButton,
 } = Astro.props;
+const showCtas = Boolean(primaryButton || secondaryButton);
 
 const headingId = `${id}-heading`;
 /** ~4 / 3.2 aspect from design */
@@ -56,15 +58,18 @@ const imgH = image.height ?? 640;
 					<p class="child-process__text m-0" set:html={paragraph} />
 				))
 			}
-			{/* Wrapper keeps margin in this component's scoped CSS (ChildCtaButtons root is unscoped here) */}
-			<div class="child-process__cta">
-				<ChildCtaButtons
-					primaryLabel={primaryButton.label}
-					primaryHref={primaryButton.href}
-					secondaryLabel={secondaryButton.label}
-					secondaryHref={secondaryButton.href}
-				/>
-			</div>
+			{
+				showCtas && primaryButton && secondaryButton ? (
+					<div class="child-process__cta">
+						<ChildCtaButtons
+							primaryLabel={primaryButton.label}
+							primaryHref={primaryButton.href}
+							secondaryLabel={secondaryButton.label}
+							secondaryHref={secondaryButton.href}
+						/>
+					</div>
+				) : null
+			}
 		</div>
 	</div>
 </Section>

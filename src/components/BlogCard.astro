@@ -16,8 +16,8 @@ interface Props {
 	href?: string;
 	/** Smaller title/excerpt for narrow sidebar cards only */
 	size?: 'default' | 'compact';
-	/** Title heading level — default h3 keeps existing outlines */
-	headingLevel?: 'h2' | 'h3';
+	/** Title element — use `p` on homepage / related blogs to avoid heading spam */
+	headingLevel?: 'h2' | 'h3' | 'p';
 	srcset?: string;
 	sizes?: string;
 	width?: number;
