@@ -29,6 +29,7 @@ import { extractFaqs } from '../../lib/extract-faqs';
 import { extractCta } from '../../lib/extract-cta';
 import { SITE_EMAIL } from '../../data/site-contact';
 import { BLOG_AUTHOR, RESPECT_CMS_NOINDEX } from '../../config';
+import { getWpBaseUrl, normalizePage } from '../../lib/wp-seo';
 import '../../styles/prose-blog.css';
 
 const { slug } = Astro.params;
@@ -72,6 +73,26 @@ const readTime = readTimeMinutes(enhancedHtml);
 const canonicalPath = postUrl(post);
 const siteOrigin = Astro.site?.href.replace(/\/+$/, '') ?? '';
 const absolutePostUrl = siteOrigin ? `${siteOrigin}${canonicalPath}` : canonicalPath;
+const wpOrigin = getWpBaseUrl()
+	?? (post.wpLink && URL.canParse(post.wpLink) ? new URL(post.wpLink).origin : '');
+const postSeo = post.yoast
+	? normalizePage(
+		{ id: post.id, slug: post.slug, link: post.wpLink, yoast_head_json: post.yoast },
+		wpOrigin,
+		siteOrigin || Astro.url.origin,
+		canonicalPath,
+		false,
+	)
+	: null;
+
+if (postSeo?.robots.index === 'noindex' && !RESPECT_CMS_NOINDEX) {
+	postSeo.robots.index = null;
+	if (postSeo.robots.follow === 'nofollow') postSeo.robots.follow = null;
+}
+
+const schemaGraph = postSeo?.schema?.['@graph'];
+const schemaNodes = Array.isArray(schemaGraph) ? schemaGraph : [postSeo?.schema];
+const cmsSchemaTypes = new Set(schemaNodes.flatMap(node => node?.['@type'] ?? []));
 /** CMS noindex → ask crawlers not to index, but keep follow + full page render/links. */
 const robotsMeta =
 	RESPECT_CMS_NOINDEX && post.noindex ? 'noindex, follow' : undefined;
@@ -123,9 +144,10 @@ const articleJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'Article',
 	headline: post.title,
-	description: post.excerpt,
+	description: postSeo?.metaDescription ?? post.excerpt,
 	image: featureImage.src,
 	datePublished: post.date,
+	dateModified: post.modified ?? post.date,
 	url: absolutePostUrl,
 	mainEntityOfPage: {
 		'@type': 'WebPage',
@@ -202,23 +224,24 @@ const faqJsonLd =
 	image={featureImage.src}
 	type="article"
 	canonicalPath={canonicalPath}
+	pageSeo={postSeo}
 	theme="light"
 	robots={robotsMeta}
 	skipWpSeo
 	lcpImagePreload={lcpImagePreload}
 	preconnectOrigins={preconnectOrigins}
 >
-	<script slot="json-ld" type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
-	<script slot="json-ld" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-	{
-		faqJsonLd && (
-			<script
-				slot="json-ld"
-				type="application/ld+json"
-				set:html={JSON.stringify(faqJsonLd)}
-			/>
-		)
-	}
+	<Fragment slot="json-ld">
+		{!cmsSchemaTypes.has('Article') && !cmsSchemaTypes.has('BlogPosting') && (
+			<script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+		)}
+		{!cmsSchemaTypes.has('BreadcrumbList') && (
+			<script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+		)}
+		{faqJsonLd && !cmsSchemaTypes.has('FAQPage') && (
+			<script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+		)}
+	</Fragment>
 
 	<main id="main-content" class="blog-detail-main flex-1">
 		<Section aria-labelledby="article-title">

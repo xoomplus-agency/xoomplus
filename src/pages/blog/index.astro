@@ -10,6 +10,9 @@ import Layout from '../../layouts/Layout.astro';
 import BlogListing from '../../components/BlogListing.astro';
 import CTASection from '../../components/CTASection.astro';
 import PageHero from '../../components/PageHero.astro';
+import { getPageSEO } from '../../lib/wp-seo';
+
+const pageSeo = await getPageSEO('/blog');
 ---
 
 <Layout
@@ -17,7 +20,7 @@ import PageHero from '../../components/PageHero.astro';
 	title="Digital Marketing Insights & Guides | Xoomplus Blog"
 	description="Practical SEO, PPC, web design and social media insights from the Xoomplus team. Read our latest guides, tips and industry updates to grow online."
 	canonicalPath="/blog"
-	skipWpSeo
+	pageSeo={pageSeo}
 >
 	<main id="main-content" class="flex-1">
 		<PageHero title="Blogs" />

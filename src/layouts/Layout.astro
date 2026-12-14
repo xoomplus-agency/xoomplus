@@ -28,6 +28,8 @@ interface Props {
 	 * Canonicals / og:url use the resolved CMS path.
 	 */
 	seoPath?: string;
+	/** SEO already supplied by the route's WordPress response. */
+	pageSeo?: PageSEO | null;
 	/** Pass-through to Header — `solid` for white pages without a dark hero */
 	headerVariant?: 'default' | 'solid';
 	/**
@@ -73,6 +75,7 @@ const {
 	type = 'website',
 	canonicalPath,
 	seoPath,
+	pageSeo: suppliedPageSeo,
 	headerVariant = 'default',
 	theme: themeProp,
 	headerTheme = 'dark',
@@ -96,14 +99,9 @@ const syncOgWithMeta = !isBlogPage;
 /** Static: explicit hero `image` prop, else site logo. Blogs: unchanged prop only. */
 const resolvedOgImage = isBlogPage ? image : image || SITE_OG_LOGO;
 
-const mappedPromise =
-	effectiveNoindex || skipWpSeo ? Promise.resolve(false) : isMappedSeoPath(path);
-const pageSeoPromise =
-	effectiveNoindex || skipWpSeo ? Promise.resolve(null) : getPageSEO(path);
-const [mapped, pageSeoResult] = await Promise.all([mappedPromise, pageSeoPromise]);
-
-/** Yoast SEO for mapped routes — fetched once in the shared layout. */
-const pageSeo: PageSEO | null = mapped ? pageSeoResult : null;
+const mapped =
+	suppliedPageSeo === undefined && !effectiveNoindex && !skipWpSeo && await isMappedSeoPath(path);
+const pageSeo = suppliedPageSeo ?? (mapped ? await getPageSEO(path) : null);
 
 if (effectiveNoindex) {
 	Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
@@ -196,8 +194,8 @@ if (effectiveNoindex) {
 			document.documentElement.classList.add('js');
 		</script>
 		<Seo
-			title={mapped ? undefined : title}
-			description={mapped ? undefined : description}
+			title={title}
+			description={description}
 			image={resolvedOgImage}
 			type={type}
 			canonicalPath={canonicalPath}

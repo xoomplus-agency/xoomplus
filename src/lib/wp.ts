@@ -5,6 +5,7 @@
  */
 
 import { decodeHtmlEntities } from './decode-html-entities';
+import type { WpYoastHeadJson } from './wp-seo';
 
 export { decodeHtmlEntities } from './decode-html-entities';
 
@@ -21,6 +22,7 @@ export type WpPost = {
 	slug: string;
 	/** CMS publish date (`date`), not `modified`. */
 	date: string;
+	modified?: string;
 	status: string;
 	title: string;
 	excerpt: string;
@@ -38,6 +40,8 @@ export type WpPost = {
 	noindex: boolean;
 	image: WpPostImage | null;
 	content: string;
+	wpLink?: string;
+	yoast?: WpYoastHeadJson;
 };
 
 const DEFAULT_API = 'https://xoomplusagency.com/wp-json/wp/v2';
@@ -104,26 +108,19 @@ type WpTerm = {
 	slug?: string;
 };
 
-type WpYoastRobots = {
-	index?: string;
-	follow?: string;
-	[key: string]: string | undefined;
-};
-
 type WpRawPost = {
 	id?: number;
 	slug?: string;
 	link?: string;
 	date?: string;
+	modified?: string;
 	status?: string;
 	title?: { rendered?: string };
 	excerpt?: { rendered?: string };
 	content?: { rendered?: string };
 	featured_media?: number;
 	categories?: number[];
-	yoast_head_json?: {
-		robots?: WpYoastRobots;
-	};
+	yoast_head_json?: WpYoastHeadJson;
 	_embedded?: {
 		'wp:featuredmedia'?: WpFeaturedMedia[];
 		'wp:term'?: WpTerm[][];
@@ -393,6 +390,7 @@ export function mapWpPost(
 		id,
 		slug,
 		date: raw.date || '',
+		modified: raw.modified,
 		status,
 		title,
 		excerpt,
@@ -403,6 +401,8 @@ export function mapWpPost(
 		noindex,
 		image: mapImage(media, title),
 		content,
+		wpLink: raw.link,
+		yoast: raw.yoast_head_json,
 	};
 }
 

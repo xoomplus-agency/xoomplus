@@ -91,7 +91,7 @@ const ogTitle = syncOgWithMeta
 const ogDescription = syncOgWithMeta
 	? seoDescription
 	: fromWp
-		? (og?.description ?? undefined)
+		? (og?.description ?? seoDescription)
 		: seoDescription;
 const ogType = fromWp ? (og?.type ?? type) : type;
 /** og:url matches the preferred canonical — not Yoast og:url / request slash. */
@@ -102,7 +102,7 @@ const ogLocale = fromWp ? (og?.locale ?? undefined) : undefined;
 const ogImage = syncOgWithMeta
 	? (propImage ?? absoluteImage(og?.image ?? undefined))
 	: fromWp
-		? (og?.image ?? undefined)
+		? (absoluteImage(og?.image) ?? propImage)
 		: propImage;
 
 const ogImageWidth =
@@ -111,6 +111,7 @@ const ogImageHeight =
 	syncOgWithMeta && propImage ? undefined : fromWp ? (og?.imageHeight ?? undefined) : undefined;
 const ogImageType =
 	syncOgWithMeta && propImage ? undefined : fromWp ? (og?.imageType ?? undefined) : undefined;
+const ogImageAlt = og?.image && !(syncOgWithMeta && propImage) ? og.imageAlt : undefined;
 
 const twitterCard = fromWp && !syncOgWithMeta
 	? (x?.card ?? (ogImage ? 'summary_large_image' : 'summary'))
@@ -120,17 +121,17 @@ const twitterCard = fromWp && !syncOgWithMeta
 const twitterTitle = syncOgWithMeta
 	? seoTitle
 	: fromWp
-		? (x?.title ?? seoTitle)
+		? (x?.title ?? ogTitle)
 		: seoTitle;
 const twitterDescription = syncOgWithMeta
 	? seoDescription
 	: fromWp
-		? (x?.description ?? undefined)
+		? (x?.description ?? ogDescription)
 		: seoDescription;
 const twitterImage = syncOgWithMeta
 	? ogImage
 	: fromWp
-		? (x?.image ?? ogImage)
+		? (absoluteImage(x?.image) ?? ogImage)
 		: ogImage;
 
 function robotsContent(seo: PageSEO): string | undefined {
@@ -150,11 +151,14 @@ function robotsContent(seo: PageSEO): string | undefined {
 const yoastRobotsRaw = fromWp ? robotsContent(pageSeo) : undefined;
 const yoastRobots =
 	yoastRobotsRaw && /\bnoindex\b/i.test(yoastRobotsRaw) ? undefined : yoastRobotsRaw;
-const schemaJson = fromWp && pageSeo.schema ? JSON.stringify(pageSeo.schema) : undefined;
+const schemaJson = pageSeo?.schema
+	? JSON.stringify(pageSeo.schema).replace(/</g, '\\u003c')
+	: undefined;
 ---
 
 {seoTitle && <title>{seoTitle}</title>}
 {seoDescription && <meta name="description" content={seoDescription} />}
+{pageSeo?.author && <meta name="author" content={pageSeo.author} />}
 
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 {!noindex && robotsProp && <meta name="robots" content={robotsProp} />}
@@ -172,11 +176,20 @@ const schemaJson = fromWp && pageSeo.schema ? JSON.stringify(pageSeo.schema) : u
 {ogImageWidth != null && <meta property="og:image:width" content={String(ogImageWidth)} />}
 {ogImageHeight != null && <meta property="og:image:height" content={String(ogImageHeight)} />}
 {ogImageType && <meta property="og:image:type" content={ogImageType} />}
+{ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+{pageSeo?.publishedTime && <meta property="article:published_time" content={pageSeo.publishedTime} />}
+{pageSeo?.modifiedTime && <meta property="article:modified_time" content={pageSeo.modifiedTime} />}
 
 <meta name="twitter:card" content={twitterCard} />
 {twitterTitle && <meta name="twitter:title" content={twitterTitle} />}
 {twitterDescription && <meta name="twitter:description" content={twitterDescription} />}
 {twitterImage && <meta name="twitter:image" content={twitterImage} />}
+{!syncOgWithMeta && x?.labels?.slice(0, 2).map(([label, value], index) => (
+	<>
+		<meta name={`twitter:label${index + 1}`} content={label} />
+		<meta name={`twitter:data${index + 1}`} content={value} />
+	</>
+))}
 
 {schemaJson && <script type="application/ld+json" set:html={schemaJson} />}
 

@@ -15,7 +15,7 @@ const LISTING_FIELDS =
 	'id,slug,link,date,status,title,excerpt,featured_media,categories,_links,_embedded';
 
 const POST_FIELDS =
-	'id,slug,link,date,status,title,excerpt,content,featured_media,categories,yoast_head_json,_links,_embedded';
+	'id,slug,link,date,modified,status,title,excerpt,content,featured_media,categories,yoast_head_json,_links,_embedded';
 
 /** Error / 404 / redirect responses — never edge-cache. */
 export const BLOG_NO_STORE = 'private, no-store, no-cache, must-revalidate, max-age=0';

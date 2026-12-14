@@ -35,6 +35,10 @@ const headings = [
 ].join('');
 assert.equal(cleanWpPostHtml(headings), headings);
 
+const orderedHeading =
+	'<ol><li><h3 id="hosting-speed"><b>It Improves Website Speed and Performance</b></h3></li></ol>';
+assert.equal(enhanceTables(cleanWpPostHtml(orderedHeading)), orderedHeading);
+
 const jumpLink = '<p><a href="#speed">Jump to website speed</a></p>';
 const rendered = enhanceTables(cleanWpPostHtml(headings + jumpLink));
 const renderedHeadings = headings

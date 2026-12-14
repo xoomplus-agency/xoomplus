@@ -111,6 +111,7 @@ export interface PageSEOSocialOg {
 	imageWidth: number | null;
 	imageHeight: number | null;
 	imageType: string | null;
+	imageAlt?: string | null;
 	url: string | null;
 	type: string | null;
 	siteName: string | null;
@@ -122,6 +123,7 @@ export interface PageSEOSocialX {
 	title: string | null;
 	description: string | null;
 	image: string | null;
+	labels?: Array<[string, string]>;
 }
 
 export interface PageSEO {
@@ -131,6 +133,9 @@ export interface PageSEO {
 	focusKeyphrase: string | null;
 	seoTitle: string | null;
 	metaDescription: string | null;
+	author?: string | null;
+	publishedTime?: string | null;
+	modifiedTime?: string | null;
 	robots: PageSEORobots;
 	breadcrumbTitle: string | null;
 	canonical: string | null;
@@ -450,7 +455,7 @@ export function frontendAbsoluteUrl(siteUrl: string, route: string): string {
 // —— URL rewrite ——
 
 function hostRewriteUrl(url: string, wpBase: string, siteUrl: string): string {
-	if (!url || url.includes('/wp-content/')) return url;
+	if (!url || !wpBase || url.includes('/wp-content/')) return url;
 	if (url.startsWith(wpBase)) {
 		return siteUrl + url.slice(wpBase.length);
 	}
@@ -469,7 +474,7 @@ function rewriteToFrontendRoute(
 	wpPath: string,
 	frontendRoute: string,
 ): string {
-	if (!url || url.includes('/wp-content/')) return url;
+	if (!url || !wpBase || url.includes('/wp-content/')) return url;
 
 	const sitePage = frontendAbsoluteUrl(siteUrl, frontendRoute);
 	const wpPaths = Array.from(
@@ -546,9 +551,10 @@ interface WpYoastOgImage {
 	width?: number;
 	height?: number;
 	type?: string;
+	alt?: string;
 }
 
-interface WpYoastHeadJson {
+export interface WpYoastHeadJson {
 	title?: string;
 	description?: string;
 	robots?: WpYoastRobots;
@@ -560,10 +566,14 @@ interface WpYoastHeadJson {
 	og_url?: string;
 	og_site_name?: string;
 	og_image?: WpYoastOgImage[];
+	author?: string;
+	article_published_time?: string;
+	article_modified_time?: string;
 	twitter_card?: string;
 	twitter_title?: string;
 	twitter_description?: string;
 	twitter_image?: string;
+	twitter_misc?: Record<string, string>;
 	schema?: Record<string, unknown>;
 }
 
@@ -696,6 +706,7 @@ export function normalizePage(
 	wpBase: string,
 	siteUrl: string,
 	frontendRoute: string,
+	warnOnDrift = true,
 ): PageSEO {
 	const yoast = raw.yoast_head_json ?? {};
 	const meta = raw.meta ?? {};
@@ -706,7 +717,7 @@ export function normalizePage(
 	let driftedFrom: string | null = null;
 	if (!pathsMatch(wpPath, frontendRoute)) {
 		driftedFrom = wpPath;
-		if (pageId != null && !driftWarnedIds.has(pageId)) {
+		if (warnOnDrift && pageId != null && !driftWarnedIds.has(pageId)) {
 			driftWarnedIds.add(pageId);
 			console.warn(
 				`[wp-seo] slug drift for id ${pageId}: WP is "${wpPath}", site route is "${frontendRoute}"`,
@@ -747,6 +758,7 @@ export function normalizePage(
 		imageWidth: asNumber(ogImage0?.width),
 		imageHeight: asNumber(ogImage0?.height),
 		imageType: asString(ogImage0?.type),
+		imageAlt: asString(ogImage0?.alt),
 		url: frontendUrl,
 		type: asString(yoast.og_type),
 		siteName: asString(yoast.og_site_name),
@@ -760,6 +772,10 @@ export function normalizePage(
 		image: yoast.twitter_image
 			? hostRewriteUrl(yoast.twitter_image, wpBase, siteUrl)
 			: og.image,
+		labels: Object.entries(yoast.twitter_misc ?? {}).flatMap(([label, value]) => {
+			const data = asString(value);
+			return label && data ? [[decodeHtmlEntities(label), data] as [string, string]] : [];
+		}),
 	};
 
 	const featuredMediaId = asNumber(raw.featured_media) ?? 0;
@@ -793,6 +809,9 @@ export function normalizePage(
 		focusKeyphrase: asString(meta._yoast_wpseo_focuskw),
 		seoTitle,
 		metaDescription,
+		author: asString(yoast.author),
+		publishedTime: asString(yoast.article_published_time),
+		modifiedTime: asString(yoast.article_modified_time),
 		robots: normalizeRobots(yoast.robots),
 		breadcrumbTitle,
 		canonical,
@@ -949,7 +968,11 @@ export async function fetchWpPageById(
 			console.warn(
 				`[wp-seo] slug retry for id ${id} ("${slug}") also failed (${slugResult.status})`,
 			);
-			return { status: slugResult.status || 404, raw: null, via: null };
+			return {
+				status: slugResult.ok && Array.isArray(slugResult.data) ? 404 : slugResult.status,
+				raw: null,
+				via: null,
+			};
 		}
 		return { status: 404, raw: null, via: null };
 	}
@@ -969,6 +992,8 @@ export async function fetchWpPageById(
 export async function getPageSEO(path: string): Promise<PageSEO> {
 	const normalized = normalizeSeoPath(path);
 	const optimisticId = knownPageIdForPath(normalized);
+	const isBlogListing = normalized === WP_PAGE_FALLBACK_ROUTES.blogs;
+	const fallbackSlug = isBlogListing ? 'blog,blogs' : undefined;
 	const wpBase = getWpBaseUrl();
 	const siteUrl = getSiteUrl();
 	const cachedOptimistic =
@@ -981,7 +1006,7 @@ export async function getPageSEO(path: string): Promise<PageSEO> {
 	// does not belong to that page id (slug moved).
 	const earlyFetch =
 		!optimisticCacheHit && optimisticId != null && wpBase && siteUrl
-			? fetchWpPageById(optimisticId, undefined, wpBase)
+			? fetchWpPageById(optimisticId, fallbackSlug, wpBase)
 			: null;
 
 	const routes = await getAllWpPageRoutes();
@@ -1018,6 +1043,11 @@ export async function getPageSEO(path: string): Promise<PageSEO> {
 				? await earlyFetch
 				: await fetchWpPageById(id, slug, wpBase);
 		if (!raw) {
+			if (isBlogListing && status === 404) {
+				const data = emptyPageSEO();
+				seoCache.set(key, { expires: Date.now() + routeCacheTtlMs(), data });
+				return data;
+			}
 			console.error(
 				`[wp-seo] no SEO payload for path "${path}" (id ${id}, status ${status}) — returning empty defaults (not stale cache)`,
 			);

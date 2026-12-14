@@ -382,7 +382,7 @@ function normalizeBlogHeadings(nodes: Node[]): Node[] {
 		el.children = normalizeBlogHeadings(el.children || []);
 		const name = el.name.toLowerCase();
 
-		if (name === 'ul' || name === 'ol') {
+		if (name === 'ul') {
 			const items = (el.children || []).filter((c) => !isEmptyTextNode(c));
 			const allHeadingLis =
 				items.length > 0 &&
