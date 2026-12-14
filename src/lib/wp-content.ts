@@ -323,9 +323,8 @@ function collapseAnonymousWrappers(nodes: Node[]): Node[] {
 
 const HEADING_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
 
-/** Leading list markers / numbers / hyphens editors paste into heading text. */
-const HEADING_PREFIX =
-	/^(?:[\d]+(?:\.[0-9]+)?[.)]\s+|[-–—•·*]+\s+)/;
+/** Leading bullet markers editors paste into heading text. */
+const HEADING_PREFIX = /^[-–—•·*]+\s+/;
 
 function isEmptyTextNode(node: Node): boolean {
 	return (
@@ -338,7 +337,7 @@ function isHeadingElement(node: Node): node is ElementNode {
 	return node.type === ELEMENT_NODE && HEADING_TAGS.has((node as ElementNode).name.toLowerCase());
 }
 
-/** Strip "1. ", "- ", "– " etc. from the first text in a heading. */
+/** Strip pasted bullet markers from the first text in a heading. */
 function stripHeadingPrefix(heading: ElementNode): void {
 	const walk = (nodes: Node[]): boolean => {
 		for (const child of nodes) {
@@ -370,7 +369,7 @@ function headingOnlyFromLi(li: ElementNode): ElementNode | null {
 
 /**
  * CMS often wraps each heading in `<ul><li><h4>…</h4></li></ul>`.
- * Promote those to bare headings and strip list-style prefixes from all headings.
+ * Promote those to bare headings and strip pasted bullet markers.
  */
 function normalizeBlogHeadings(nodes: Node[]): Node[] {
 	const out: Node[] = [];
